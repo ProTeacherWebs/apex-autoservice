@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import type { StatItem } from '@/lib/types';
 
 interface MetricsTelemetryStripProps {
@@ -27,8 +26,8 @@ export function MetricsTelemetryStrip({ stats }: MetricsTelemetryStripProps) {
 
         gsap.to(state, {
           val: target,
-          duration: 1.1,
-          ease: 'power2.out',
+          duration: 1.0,
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 85%',
@@ -47,19 +46,22 @@ export function MetricsTelemetryStrip({ stats }: MetricsTelemetryStripProps) {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#060709] py-10 text-[#F3F4F6] sm:py-14"
+      className="border-y border-black/12 bg-white text-[#0F1116]"
       aria-label="Ключевые показатели сервиса"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <SpotlightCard key={stat.id} className="p-6">
-            <div className="font-mono text-3xl font-semibold tracking-tight text-white tabular-nums sm:text-4xl">
-              <span data-counter-target={stat.value}>{stat.value}</span>
-              <span className="text-[#FF4D24]">{stat.suffix}</span>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-black/12 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        {stats.map((stat, idx) => (
+          <div key={stat.id} className="px-5 py-9 sm:px-8 lg:py-12">
+            <div className="font-mono text-xs text-[#6B7280] tabular-nums">
+              0{idx + 1}
             </div>
-            <p className="mt-2.5 text-sm font-medium text-[#E5E7EB]">{stat.label}</p>
-            <p className="mt-1 text-xs text-[#9CA3AF]">{stat.detail}</p>
-          </SpotlightCard>
+            <div className="mt-3 font-mono text-3xl font-semibold tracking-tight text-[#0F1116] tabular-nums sm:text-5xl">
+              <span data-counter-target={stat.value}>{stat.value}</span>
+              <span className="text-[#F04A1D]">{stat.suffix}</span>
+            </div>
+            <p className="mt-3 text-sm font-semibold text-[#0F1116]">{stat.label}</p>
+            <p className="mt-1 text-xs text-[#4B5563]">{stat.detail}</p>
+          </div>
         ))}
       </div>
     </section>

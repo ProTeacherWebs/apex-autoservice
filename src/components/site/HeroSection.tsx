@@ -3,7 +3,9 @@
 import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Pause, Play } from '@phosphor-icons/react';
-import { BlurText } from '@/components/ui/BlurText';
+import { MagneticButton } from '@/components/ui/MagneticButton';
+import { MaskReveal } from '@/components/ui/MaskReveal';
+import { MOTION_DUR_BASE, MOTION_EASE_OUT_EXPO } from '@/lib/motion';
 import type { BrandInfo, HeroContent } from '@/lib/types';
 
 interface HeroSectionProps {
@@ -32,7 +34,7 @@ export function HeroSection({ hero, brand }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[#060709] pt-28 pb-10 text-[#F3F4F6] sm:pt-32 sm:pb-12">
+    <section className="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[#090A0D] pt-24 pb-8 text-[#F5F6F8] sm:pt-28 sm:pb-10">
       {/* Full-bleed background video rendered with Remotion + FFmpeg */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {prefersReduced ? (
@@ -50,43 +52,45 @@ export function HeroSection({ hero, brand }: HeroSectionProps) {
             muted
             playsInline
             preload="auto"
-            className="h-full w-full object-cover object-center opacity-70"
+            className="h-full w-full object-cover object-center opacity-75"
           />
         )}
 
-        {/* Calm left-heavy scrim for text legibility + subtle architectural grid */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060709]/95 via-[#060709]/75 to-[#060709]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060709] via-transparent to-[#060709]/65" />
-        <div className="bg-tech-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_30%_40%,black_20%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090A0D]/95 via-[#090A0D]/72 to-[#090A0D]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-transparent to-[#090A0D]/60" />
+        <div className="bg-tech-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_75%_65%_at_30%_45%,black_15%,transparent_100%)]" />
       </div>
 
-      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-5 py-6 sm:px-8">
-        <div className="max-w-2xl">
+      <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 px-5 py-8 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-8">
           {hero.eyebrow ? (
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0D1016]/85 px-3.5 py-1.5 backdrop-blur-sm"
+              transition={{ duration: MOTION_DUR_BASE, ease: MOTION_EASE_OUT_EXPO }}
+              className="mb-6 inline-flex items-center gap-3 border-l-2 border-[#F04A1D] pl-3"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-              <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-[#E5E7EB] uppercase">
+              <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#D1D5DB] uppercase">
                 {hero.eyebrow}
               </span>
             </motion.div>
           ) : null}
 
-          <BlurText
+          <MaskReveal
             as="h1"
             text={hero.headline}
-            className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[62px] lg:leading-[1.04]"
+            className="text-[length:var(--text-hero)] font-semibold leading-[1.02] tracking-[-0.035em] text-white"
           />
 
           <motion.p
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 max-w-[52ch] text-base leading-relaxed text-[#D1D5DB] sm:text-lg"
+            transition={{
+              duration: MOTION_DUR_BASE,
+              delay: 0.24,
+              ease: MOTION_EASE_OUT_EXPO,
+            }}
+            className="mt-6 max-w-[52ch] text-base leading-relaxed text-[#D1D5DB] sm:text-lg"
           >
             {hero.subtext}
           </motion.p>
@@ -94,19 +98,23 @@ export function HeroSection({ hero, brand }: HeroSectionProps) {
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            transition={{
+              duration: MOTION_DUR_BASE,
+              delay: 0.34,
+              ease: MOTION_EASE_OUT_EXPO,
+            }}
+            className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <a
+            <MagneticButton
               href="#booking"
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#FF4D24] px-6 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#E03E19] active:scale-[0.98]"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg bg-[#F04A1D] px-6 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#D93E14] active:scale-[0.98]"
             >
               <span>{hero.primaryCta}</span>
               <ArrowRight size={17} weight="regular" aria-hidden="true" />
-            </a>
+            </MagneticButton>
             <a
               href="#services"
-              className="inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-white/[0.18] bg-[#0D1016]/80 px-6 text-sm font-medium text-white backdrop-blur-sm transition-[border-color,background-color,transform] duration-150 hover:border-white/35 hover:bg-[#141923] active:scale-[0.98]"
+              className="inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-white/20 bg-[#090A0D]/75 px-6 text-sm font-medium text-white backdrop-blur-sm transition-[border-color,background-color,transform] duration-150 hover:border-white/40 hover:bg-[#12141A] active:scale-[0.98]"
             >
               {hero.secondaryCta}
             </a>
@@ -114,34 +122,34 @@ export function HeroSection({ hero, brand }: HeroSectionProps) {
         </div>
       </div>
 
+      {/* Bottom Swiss Instrument Bay Telemetry Bar */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-white/[0.1] bg-[#0B0D12]/85 p-4 backdrop-blur-md sm:px-6 sm:py-4"
-        >
+        <div className="border-t border-white/15 bg-[#090A0D]/80 pt-4 backdrop-blur-md">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs font-medium text-[#E5E7EB]">
-                Телеметрия постов
-              </span>
-              <span className="text-xs text-[#9CA3AF]">
-                Свободно {freeBays} из {totalBays} подъёмников · {brand.workingHours}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="font-mono text-xs font-medium text-white">
+                  Свободно {freeBays} из {totalBays} постов
+                </span>
+              </div>
+              <span className="text-xs text-[#9CA3AF]">{brand.workingHours}</span>
+              <span className="hidden font-mono text-xs text-[#D1D5DB] tabular-nums sm:inline">
+                {brand.phone}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+              <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-8">
                 {Array.from({ length: totalBays }).map((_, index) => {
                   const isFree = index < freeBays;
                   return (
                     <div
                       key={index}
-                      className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] tabular-nums ${
+                      className={`flex items-center justify-center gap-1.5 rounded border px-2.5 py-1.5 font-mono text-[11px] tabular-nums ${
                         isFree
-                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                          : 'border-white/[0.08] bg-[#060709]/90 text-[#6B7280]'
+                          ? 'border-emerald-400/35 bg-emerald-400/10 text-emerald-300'
+                          : 'border-white/10 bg-[#12141A]/80 text-[#6B7280]'
                       }`}
                     >
                       <span
@@ -161,7 +169,7 @@ export function HeroSection({ hero, brand }: HeroSectionProps) {
                   type="button"
                   onClick={toggleVideo}
                   aria-label={isPaused ? 'Воспроизвести фоновое видео' : 'Поставить видео на паузу'}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#060709]/80 text-[#D1D5DB] transition-colors hover:border-white/30 hover:text-white"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-white/15 bg-[#12141A] text-[#E5E7EB] transition-colors hover:border-white/35 hover:text-white"
                 >
                   {isPaused ? (
                     <Play size={14} weight="fill" aria-hidden="true" />
@@ -172,7 +180,7 @@ export function HeroSection({ hero, brand }: HeroSectionProps) {
               ) : null}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

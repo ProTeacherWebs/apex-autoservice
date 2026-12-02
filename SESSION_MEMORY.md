@@ -17,12 +17,12 @@
 - Все номера телефонов: только формат Узбекистана `+998 (XX) XXX-XX-XX` (`formatUzPhoneInput`, `isValidUzPhone`).
 - Порядок шагов в `TASKS.md` перестроен: после визуальной части (Шаг 2) идёт БД Neon через CLI (Шаг 3) -> AI-ассистент (Шаг 4) -> Админка (Шаг 5) -> Telegram Mini App + отправка обратной связи в того же Telegram-бота (Шаг 6) -> Аудит и E2E (Шаг 7).
 
-## Что создано и обновлено на Шаге 2 (+ редизайн 21st.dev)
+## Что создано и обновлено на Шаге 2 (+ редизайн по GOATED-UI-SKILL / frontend-atlas)
 - Изображения: `public/images/hero-bay.png`, `diagnostics.png`, `brakes-suspension.png`, `detailing-bay.png`.
-- Логика/форматеры: `src/lib/format.ts`, `src/lib/types.ts`, `src/lib/seed-data.ts`.
-- UI-примитивы по референсам 21st.dev: `src/components/ui/SpotlightCard.tsx`, `src/components/ui/BlurText.tsx`.
+- Локальные скиллы в `.agents/skills/`: `frontend-atlas` (`flash-hero/GOATED-UI-SKILL`), `taste-skill`, `unslop`, `remotion`, `hyperframes`.
+- Логика/форматеры/токены: `src/lib/format.ts`, `src/lib/types.ts`, `src/lib/seed-data.ts`, `src/lib/motion.ts`.
+- UI-примитивы по `frontend-atlas`: `src/components/ui/MaskReveal.tsx`, `src/components/ui/MagneticButton.tsx`.
 - Фоновое видео Hero: сгенерировано через Remotion (`video/src/HeroBackground.tsx`, 360 кадров / 12 с / 30 fps) и оптимизировано через FFmpeg (`video/scripts/optimize-ffmpeg.mjs`, `ffmpeg-static`) в `public/videos/hero-bg.mp4` (1.31 МБ, 1280x720, H.264, `yuv420p`, `+faststart`) + `public/videos/hero-poster.jpg`.
-- Локальные видео-скиллы в `.agents/skills/`: `remotion`, `hyperframes`.
-- Дизайн-система: `src/app/layout.tsx` (`Manrope` + `JetBrains Mono`), `src/app/globals.css` (палитра `#060709` / `#0D1016` / `#FF4D24`, `.bg-tech-grid`, `.marquee-track`).
-- Секции сайта (без слова «Админка» и без ссылки `/admin` на публичной странице): `src/components/site/Navbar.tsx`, `HeroSection.tsx`, `BrandMarquee.tsx`, `MetricsTelemetryStrip.tsx`, `ServicesBento.tsx`, `ProcessTimeline.tsx`, `WorkshopShowcase.tsx`, `ReviewsSection.tsx`, `BookingAndContacts.tsx`, `Footer.tsx`, `HomePageClient.tsx`, `src/app/page.tsx`.
+- Дизайн-система (`src/app/globals.css`, `src/app/layout.tsx`): OKLCH + Utopia fluid `clamp()`, нативный CSS `animation-timeline: scroll()` прогресс-бар, палитра `#090A0D` / `#EFF1F4` / `#F04A1D`, шрифты `Manrope` + `JetBrains Mono`.
+- Секции сайта (без слова «Админка» и без ссылки `/admin` на публичной странице): `Navbar.tsx` (hide-on-scroll), `HeroSection.tsx` (видео-сцена + 8-постовая телеметрия), `BrandMarquee.tsx`, `ServicesBento.tsx` (светлый индекс услуг в сумах + sticky превью), `MetricsTelemetryStrip.tsx` (GSAP ScrollTrigger счётчики), `ProcessTimeline.tsx` (sticky stacked cards), `WorkshopShowcase.tsx` (светлая расширяемая галерея цеха), `ReviewsSection.tsx` (асимметричный сплит), `BookingAndContacts.tsx` (форма `+998`), `Footer.tsx` (giant wordmark), `HomePageClient.tsx`.
 - Проверки после редизайна: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.

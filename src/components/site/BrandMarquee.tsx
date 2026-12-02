@@ -29,7 +29,7 @@ export function BrandMarquee() {
                 <span className="font-mono text-xs font-medium tracking-[0.2em] text-[#9CA3AF] transition-colors hover:text-white sm:text-sm">
                   {brand}
                 </span>
-                <span className="h-1 w-1 rounded-full bg-[#FF4D24]/60" aria-hidden="true" />
+                <span className="h-1 w-1 rounded-full bg-[#F04A1D]/70" aria-hidden="true" />
               </div>
             ))}
           </div>

@@ -1,7 +1,6 @@
 'use client';
 
 import { Star } from '@phosphor-icons/react';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import type { ReviewItem } from '@/lib/types';
 
 interface ReviewsSectionProps {
@@ -10,50 +9,56 @@ interface ReviewsSectionProps {
 
 export function ReviewsSection({ reviews }: ReviewsSectionProps) {
   return (
-    <section id="reviews" className="bg-[#060709] py-16 text-[#F3F4F6] sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Отзывы владельцев из Ташкента
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#9CA3AF]">
-            Обратная связь клиентов после завершения работ и выдачи автомобиля.
-          </p>
+    <section
+      id="reviews"
+      className="bg-[#090A0D] py-20 text-[#F5F6F8] sm:py-28"
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-5xl font-semibold tracking-tight text-white tabular-nums sm:text-6xl">
+                5.0
+              </span>
+              <div className="flex items-center gap-1 text-[#F04A1D]" aria-label="Средняя оценка 5 из 5">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star key={idx} size={16} weight="fill" aria-hidden="true" />
+                ))}
+              </div>
+            </div>
+            <h2 className="mt-5 text-[length:var(--text-h2)] font-semibold leading-[1.08] tracking-[-0.03em] text-white">
+              Отзывы владельцев из Ташкента
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#9CA3AF]">
+              Оценки клиентов после диагностики, ремонта и выдачи автомобиля с гарантией.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {reviews.map((review) => (
-            <SpotlightCard key={review.id} className="p-6">
-              <div className="flex h-full flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <div
-                      className="flex items-center gap-1 text-[#FF4D24]"
-                      aria-label={`Оценка ${review.rating} из 5`}
-                    >
-                      {Array.from({ length: review.rating }).map((_, idx) => (
-                        <Star key={idx} size={15} weight="fill" aria-hidden="true" />
-                      ))}
-                    </div>
-                    <span className="font-mono text-xs text-[#9CA3AF]">{review.date}</span>
-                  </div>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[#D1D5DB]">
-                    {review.text}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
-                  <div>
-                    <div className="text-sm font-semibold text-white">{review.author}</div>
-                    <div className="text-xs text-[#9CA3AF]">{review.car}</div>
-                  </div>
-                  <span className="rounded-lg border border-white/[0.08] bg-[#060709] px-2.5 py-1 text-xs text-[#D1D5DB]">
-                    {review.serviceDone}
+        <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-8">
+          {reviews.map((review, index) => (
+            <article key={review.id} className="py-8 first:pt-2 sm:py-9">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-[#6B7280] tabular-nums">
+                    0{index + 1}
                   </span>
+                  <span className="text-sm font-semibold text-white">{review.author}</span>
+                  <span className="text-xs text-[#9CA3AF]">· {review.car}</span>
                 </div>
+                <span className="font-mono text-xs text-[#9CA3AF]">{review.date}</span>
               </div>
-            </SpotlightCard>
+
+              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#D1D5DB]">
+                {review.text}
+              </p>
+
+              <div className="mt-4">
+                <span className="inline-block rounded border border-white/12 bg-[#12141A] px-2.5 py-1 font-mono text-xs text-[#D1D5DB]">
+                  {review.serviceDone}
+                </span>
+              </div>
+            </article>
           ))}
         </div>
       </div>

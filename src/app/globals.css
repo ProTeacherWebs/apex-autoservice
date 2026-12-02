@@ -3,19 +3,45 @@
 @theme inline {
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #060709;
-  --color-graphite: #0D1016;
-  --color-steel: #141923;
-  --color-vermilion: #FF4D24;
-  --color-vermilion-hover: #E03E19;
-  --color-alabaster: #F3F4F6;
-  --color-ink: #0F1218;
+  --color-obsidian: #090A0D;
+  --color-graphite: #12141A;
+  --color-aluminum: #EFF1F4;
+  --color-vermilion: #F04A1D;
+  --color-vermilion-hover: #D93E14;
+  --color-ink: #0F1116;
+}
+
+:root {
+  --bg: oklch(0.13 0.006 260);
+  --surface: oklch(0.17 0.007 260);
+  --surface-light: oklch(0.955 0.004 250);
+  --fg: oklch(0.97 0.003 260);
+  --fg-dark: oklch(0.16 0.008 260);
+  --muted: oklch(0.68 0.01 260);
+  --muted-dark: oklch(0.45 0.01 260);
+  --accent: oklch(0.64 0.21 32);
+  --accent-hover: oklch(0.58 0.21 32);
+  --line: oklch(1 0 0 / 0.1);
+  --line-dark: oklch(0.15 0.008 260 / 0.12);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --text-hero: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
+  --text-h2: clamp(1.85rem, 1.25rem + 2.1vw, 3.25rem);
+  --text-wordmark: clamp(2.35rem, 9.6vw, 9.25rem);
 }
 
 @layer base {
   html {
-    background-color: #060709;
-    color: #F3F4F6;
+    background-color: #090A0D;
+    color: #F5F6F8;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   .tabular-nums {
@@ -25,9 +51,30 @@
 
 .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes marquee-scroll {
@@ -55,5 +102,9 @@
   }
   .marquee-track {
     animation: none;
+  }
+  .scroll-progress-bar {
+    animation: none;
+    transform: scaleX(0);
   }
 }
