@@ -4,29 +4,18 @@
 - **Фреймворк:** Next.js 16 (App Router, React 19, TypeScript)
 - **Стилизация:** Tailwind CSS v4 (`@tailwindcss/turbopack`)
 - **Анимации:** `motion` (`motion/react`) + `gsap` (`ScrollTrigger`)
-- **Иконки:** `@phosphor-icons/react` (единое семейство, единый `strokeWidth` / `weight`)
-- **Шрифты:** `Manrope` (основной и заголовки) + `JetBrains Mono` (цифры, телеметрия, технические бейджи) через `next/font/google`
-- **База данных:** Neon Serverless PostgreSQL (`@neondatabase/serverless`) + автоматический локальный JSON-режим (`.local-data/db.json`) для локальной разработки и E2E-тестов при отсутствии `DATABASE_URL` или при `STORAGE_MODE=local`
+- **Иконки:** `@phosphor-icons/react`
+- **Шрифты:** `Manrope` + `JetBrains Mono` (`next/font/google`, subsets `latin`, `cyrillic`)
+- **База данных:** Neon Serverless PostgreSQL (`@neondatabase/serverless`), управление проектом и схемой через **Neon CLI (`neon.cmd`)**. Локальный JSON-store используется исключительно как резервный режим для изолированных E2E-тестов (`STORAGE_MODE=local`).
 - **AI-провайдеры:**
-  - Google Gemini: `@google/genai`, модель `gemini-3.1-flash-lite` (по умолчанию при наличии `GEMINI_API_KEY`)
-  - Groq: REST API `https://api.groq.com/openai/v1/chat/completions`, модель `llama-3.3-70b-versatile` (при `AI_PROVIDER=groq` или наличии `GROQ_API_KEY`)
-  - Интеллектуальный локальный fallback-ответчик для режима без внешних ключей (для оффлайн-разработки и изолированных E2E-тестов)
-- **Валидация:** `zod`
-- **Тестирование:** `@playwright/test`
+  - `gemini-3.1-flash-lite` (`@google/genai`)
+  - `llama-3.3-70b-versatile` (Groq REST API)
+- **Telegram:** Telegram WebApp SDK (`telegram-web-app.js`) для Mini App (`/tg`) + Telegram Bot API (`sendMessage`) для отправки заявок и обратной связи с сайта в того же бота.
+- **Тестирование:** `@playwright/test`, ESLint, `tsc --noEmit`, `next build`.
 
-## 2. Дизайн-система («Industrial Precision»)
-- **Палитра:**
-  - Базовый тёмный фон: `#0C0E12`
-  - Поверхность второго уровня: `#14171E`
-  - Тонкие границы (hairlines): `rgba(255, 255, 255, 0.09)`
-  - Контрастные светлые секции: `#F3F4F6` / `#FFFFFF`, основной текст `#0F1218`, вторичный `#4B5563`
-  - Единый акцент: `#E84A27` (Signal Vermilion), hover `#CF3E1E`
-- **Геометрия:** карточки `rounded-xl` (12px), кнопки и инпуты `rounded-lg` (8px), сетка отступов кратна 4px.
-- **Правила Unslop / Taste:**
-  - Никаких эмодзи в UI-разметке, никаких градиентных кнопок/текстов/подсветок.
-  - Максимум 2–3 eyebrow-лейбла на всей странице (никогда в соседних секциях подряд).
-  - Без split-заголовков и повторяющихся подряд макетов секций.
-  - Заголовки без точек в конце, без восклицательных знаков и маркетинговых клише.
+## 2. Локализация форматов (Узбекистан)
+- **Валюта:** Узбекский сум (`UZS`). В данных хранится целочисленное значение `priceFromUzs: number`, в UI форматируется детерминированно: `680 000 сум`.
+- **Телефоны:** Единый стандарт `+998 (XX) XXX-XX-XX` (9 цифр после кода страны `+998`), автоформатирование при вводе и строгая Zod-валидация на клиенте и сервере.
 
 ## 3. Схема базы данных (Neon PostgreSQL)
 
@@ -73,27 +62,23 @@ CREATE TABLE IF NOT EXISTS bookings (
   service_title TEXT NOT NULL,
   preferred_date TEXT NOT NULL,
   comment TEXT NOT NULL DEFAULT '',
+  source TEXT NOT NULL CHECK (source IN ('web', 'telegram_mini_app')) DEFAULT 'web',
+  telegram_sent BOOLEAN NOT NULL DEFAULT FALSE,
+  telegram_message_id TEXT NULL,
+  telegram_error TEXT NULL,
   status TEXT NOT NULL CHECK (status IN ('new', 'confirmed', 'done', 'cancelled')) DEFAULT 'new',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 ```
 
-## 4. Алгоритм поиска в базе знаний и интеграции с AI
-1. `normalizeQuestion(text)` переводит текст в нижний регистр, заменяет `ё` на `е`, убирает знаки препинания и лишние пробелы.
-2. `extractTokens(text)` выделяет значимые слова (`length >= 2`), отсеивая общие стоп-слова и шаблонные вопросительные слова (`сколько`, `стоит`, `цена`, `можно`, `нужно`, `подскажите`, `здравствуйте` и т.п.), чтобы не возникало ложных совпадений между разными услугами.
-3. Совпадение засчитывается при точном совпадении `normalized_question`, либо при совпадении ключевых слов/основ (стемминг до 4–5 символов для слов от 5 букв) со score >= 0.55 и минимум 1 общим доменным токеном.
-4. При промахе (miss): формируется системный промпт на основе актуального `site_content`, вызывается `gemini-3.1-flash-lite` или `groq`, ответ сохраняется в `qa_entries` с `source = 'ai'` и возвращается в чат.
+## 4. Интеграция с Telegram Mini App и Bot API
+- При `POST /api/bookings` (заявка/обратная связь с сайта или из Mini App):
+  1. Данные валидируются (включая номер `+998`) и записываются в таблицу `bookings` в Neon DB (сразу видны в `/admin`).
+  2. Если заданы `TELEGRAM_BOT_TOKEN` и `TELEGRAM_ADMIN_CHAT_ID`, сервер вызывает `https://api.telegram.org/bot<TOKEN>/sendMessage` и отправляет структурированную карточку заявки (источник: Сайт / Telegram Mini App, имя, телефон `+998`, авто, услуга, дата, комментарий) в того же бота.
+  3. Результат отправки (`telegram_sent`, `telegram_message_id` или текст ошибки) сохраняется в запись `bookings` и отображается в админ-панели.
+- Маршрут `/tg` оптимизирован под WebView Telegram Mini App (safe-area, `tg.ready()`, `tg.expand()`, чтение `initDataUnsafe.user`, серверная проверка подписи `POST /api/telegram/auth`).
 
-## 5. REST API Контракты
-- `GET /api/content` — получить актуальный контент сайта.
-- `PUT /api/content` — обновить контент сайта (требует авторизации админа).
-- `GET /api/qa?q=&source=` — список записей базы знаний с фильтрацией.
-- `POST /api/qa` — добавить запись (админ).
-- `PATCH /api/qa/[id]` — редактировать вопрос/ответ/источник (админ).
-- `DELETE /api/qa/[id]` — удалить запись (админ).
-- `POST /api/chat` — отправка вопроса в чат (`{ sessionId, question }`).
-- `GET /api/chat/messages?sessionId=` / `?all=1` — история сообщений сессии или все сообщения (для админа).
-- `PATCH /api/chat/messages/[id]` — редактирование сообщения (`{ content, sessionId? }`; доступно владельцу сессии или админу).
-- `DELETE /api/chat/messages/[id]?sessionId=` — удаление сообщения (доступно владельцу сессии или админу).
-- `GET /api/bookings` (админ), `POST /api/bookings` (публичная запись), `PATCH /api/bookings/[id]` (админ), `DELETE /api/bookings/[id]` (админ).
-- `GET /api/admin/auth`, `POST /api/admin/auth`, `DELETE /api/admin/auth` — проверка статуса, вход и выход через HMAC-SHA256 `httpOnly` cookie.
+## 5. Дизайн-система («Industrial Precision»)
+- Палитра: тёмная основа `#0C0E12`, карточки `#14171E`, светлые контрастные блоки `#F3F4F6` / `#FFFFFF`, единый акцент `#E84A27` (Signal Vermilion).
+- Типографика: `Manrope` (интерфейс и заголовки) + `JetBrains Mono` (цифры, цены в сумах, телеметрия).
+- Иконки: только `@phosphor-icons/react`, ноль эмодзи, ноль AI-градиентов и свечений.

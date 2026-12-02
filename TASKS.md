@@ -1,6 +1,6 @@
 # TASKS — Пошаговый план разработки APEX MOTORWORKS
 
-Работа выполняется строго по шагам. После каждого крупного шага выполняются проверки (`lint`, `tsc`, `build`), обновляется `SESSION_MEMORY.md`, делается коммит и `git push` в GitHub.
+Работа выполняется строго по шагам. После каждого крупного шага выполняются проверки (`lint`, `tsc --noEmit`, `build`), обновляется `SESSION_MEMORY.md`, делается коммит и `git push` в GitHub.
 
 ---
 
@@ -15,50 +15,56 @@
 
 ---
 
-## Шаг 2. Слой базы данных (Neon Postgres + локальный режим) и REST API
-- [ ] Создать типы и Zod-схемы (`src/lib/types.ts`) и стартовые данные (`src/lib/db/seed-data.ts`)
-- [ ] Написать SQL-схему Neon (`src/lib/db/schema.sql`), драйвер Neon (`src/lib/db/neon-store.ts`), локальный JSON-store (`src/lib/db/local-store.ts`) и единый репозиторий (`src/lib/db/repository.ts`)
-- [ ] Добавить скрипт инициализации БД `scripts/db-init.ts` и команду `npm run db:init`
-- [ ] Реализовать авторизацию админа (`src/lib/auth.ts`) с HMAC-подписанной httpOnly cookie
-- [ ] Реализовать движок сопоставления вопросов с БД (`src/lib/ai/matcher.ts`) и клиент Gemini 3.1 Flash Lite / Groq (`src/lib/ai/provider.ts`)
-- [ ] Реализовать все Route Handlers: `/api/content`, `/api/qa`, `/api/qa/[id]`, `/api/chat`, `/api/chat/messages`, `/api/chat/messages/[id]`, `/api/bookings`, `/api/bookings/[id]`, `/api/admin/auth`
-- [ ] Проверить `lint`, `tsc --noEmit`, `build`, обновить `SESSION_MEMORY.md`, сделать коммит и `git push`
+## Шаг 2. Визуальная часть сайта автосервиса (Узбекские сумы, формат `+998`, анимации)
+- [x] Сгенерировать 4 фотореалистичных изображения для секций сервиса в `public/images/` (`hero-bay.png`, `diagnostics.png`, `brakes-suspension.png`, `detailing-bay.png`)
+- [x] Создать типы и валидаторы (`src/lib/types.ts`), форматтеры цен в сумах (UZS) и телефонов `+998 (XX) XXX-XX-XX` (`src/lib/format.ts`), стартовые данные Ташкента (`src/lib/seed-data.ts`)
+- [x] Настроить дизайн-систему, палитру Industrial Precision и шрифты `Manrope` + `JetBrains Mono` в `src/app/layout.tsx` и `src/app/globals.css`
+- [x] Реализовать модульные компоненты сайта в `src/components/site/` (`Navbar`, `HeroSection`, `MetricsTelemetryStrip`, `ServicesBento`, `ProcessTimeline`, `WorkshopShowcase`, `ReviewsSection`, `BookingAndContacts`, `Footer`, `HomePageClient`) с живыми анимациями `Motion` + `GSAP`
+- [x] Подключить `src/app/page.tsx` и проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
 
 ---
 
-## Шаг 3. Визуальные ассеты и живой анимированный сайт автосервиса
-- [ ] Сгенерировать 4 фотореалистичных изображения для секций сервиса в `public/images/` (`hero-bay.png`, `diagnostics.png`, `brakes-suspension.png`, `detailing-bay.png`)
-- [ ] Настроить дизайн-систему, палитру и шрифты `Manrope` + `JetBrains Mono` в `src/app/layout.tsx` и `src/app/globals.css`
-- [ ] Реализовать модульные компоненты сайта в `src/components/site/` (`Navbar`, `HeroSection`, `MetricsTelemetryStrip`, `ServicesBento`, `ProcessTimeline`, `WorkshopShowcase`, `ReviewsCarousel`, `BookingAndContacts`, `Footer`, `HomePageClient`)
-- [ ] Подключить `src/app/page.tsx` к живому чтению контента из БД (динамический рендеринг)
-- [ ] Проверить `lint`, `tsc --noEmit`, `build`, обновить `SESSION_MEMORY.md`, сделать коммит и `git push`
+## Шаг 3. База данных Neon PostgreSQL через Neon CLI (`neon.cmd`) и REST API
+- [ ] Авторизоваться/проверить Neon CLI (`neon.cmd`), создать проект/БД и ветку в Neon через CLI, получить `DATABASE_URL` в `.env.local`
+- [ ] Создать SQL-схему (`src/lib/db/schema.sql`), применить её к Neon через CLI/скрипт (`scripts/db-init.ts`) и наполнить начальными данными
+- [ ] Реализовать драйвер Neon (`src/lib/db/neon-store.ts`), локальный JSON-store (`src/lib/db/local-store.ts` для изолированных E2E-тестов) и единый репозиторий (`src/lib/db/repository.ts`)
+- [ ] Реализовать авторизацию админа (`src/lib/auth.ts`), движок поиска по базе знаний (`src/lib/ai/matcher.ts`) и клиент Gemini 3.1 Flash Lite / Groq (`src/lib/ai/provider.ts`)
+- [ ] Реализовать REST API маршруты: `/api/content`, `/api/qa`, `/api/qa/[id]`, `/api/chat`, `/api/chat/messages`, `/api/chat/messages/[id]`, `/api/bookings`, `/api/bookings/[id]`, `/api/admin/auth`
+- [ ] Подключить главную страницу и форму записи к реальной БД, проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
 
 ---
 
 ## Шаг 4. Зафиксированный AI-ассистент снизу справа
-- [ ] Реализовать компонент `src/components/assistant/FloatingAssistant.tsx` (позиция `bottom-5 right-5`, анимации `motion/react`)
+- [ ] Реализовать `src/components/assistant/FloatingAssistant.tsx` (`bottom-5 right-5`, анимации `motion/react`)
 - [ ] Подключить хранение `sessionId` в `localStorage` и загрузку истории диалога из БД
-- [ ] Реализовать индикаторы источника ответа («Из базы сервиса» / «AI-ассистент • сохранено в базу» / «изменено») и быстрые подсказки
+- [ ] Реализовать логику KB-First + AI Fallback (`gemini-3.1-flash-lite` / `groq`) с автоматическим сохранением новых вопросов и ответов в БД и бейджами источника («Из базы сервиса» / «AI-ассистент • сохранено в базу»)
 - [ ] Реализовать inline-редактирование и удаление любого сообщения прямо в окне чата с сохранением в БД
-- [ ] Встроить `FloatingAssistant` на главную страницу (`HomePageClient.tsx`)
-- [ ] Проверить `lint`, `tsc --noEmit`, `build`, обновить `SESSION_MEMORY.md`, сделать коммит и `git push`
+- [ ] Встроить `FloatingAssistant` в `HomePageClient.tsx`, проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
 
 ---
 
 ## Шаг 5. Админ-панель (`/admin`)
 - [ ] Реализовать экран входа (`src/components/admin/AdminLoginForm.tsx`) и страницу `src/app/admin/page.tsx`
-- [ ] Реализовать `AdminDashboard.tsx` со статус-бейджами активной БД (Neon / Local) и AI-провайдера (Gemini 3.1 Flash Lite / Groq)
-- [ ] Реализовать вкладку «Контент сайта» (`ContentEditorTab.tsx`) — правка бренда, контактов, боксов, Hero, метрик, услуг, отзывов
-- [ ] Реализовать вкладку «База знаний AI» (`QaManagerTab.tsx`) — поиск, фильтр, создание, редактирование ответов AI/админа, удаление
-- [ ] Реализовать вкладку «Сообщения чатов» (`ChatMessagesTab.tsx`) — просмотр всех сообщений, редактирование и удаление
-- [ ] Реализовать вкладку «Заявки» (`BookingsTab.tsx`) — смена статуса и удаление заявок
-- [ ] Проверить `lint`, `tsc --noEmit`, `build`, обновить `SESSION_MEMORY.md`, сделать коммит и `git push`
+- [ ] Реализовать `AdminDashboard.tsx` со статус-бейджами активной БД (Neon / Local), AI-провайдера и статуса Telegram-бота
+- [ ] Вкладка «Контент сайта» (`ContentEditorTab.tsx`) — правка бренда, контактов (`+998`), боксов, Hero, метрик, услуг (цены в сумах UZS), отзывов
+- [ ] Вкладка «База знаний AI» (`QaManagerTab.tsx`) — поиск, фильтр, создание, редактирование ответов AI/админа, удаление
+- [ ] Вкладка «Сообщения чатов» (`ChatMessagesTab.tsx`) — просмотр всех сообщений, редактирование и удаление
+- [ ] Вкладка «Заявки и обратная связь» (`BookingsTab.tsx`) — просмотр заявок с сайта и из Mini App, статус доставки в Telegram-бот, смена статуса, удаление
+- [ ] Проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
 
 ---
 
-## Шаг 6. Аудит Unslop/Taste, Playwright E2E-тесты, финальная проверка и документация
+## Шаг 6. Подготовка к Telegram Mini App и отправка обратной связи в Telegram-бота
+- [ ] Добавить подключение `telegram-web-app.js` и клиентский провайдер/хук (`src/components/telegram/TelegramProvider.tsx`) с определением запуска внутри Telegram Mini App, настройкой темы/viewport/safe-area и автозаполнением имени/username клиента
+- [ ] Создать выделенный компактный маршрут/режим `/tg` (или адаптацию интерфейса под Telegram Mini App) и API проверки подписи `initData` (`POST /api/telegram/auth`) через `TELEGRAM_BOT_TOKEN`
+- [ ] Реализовать серверный модуль `src/lib/telegram/bot.ts`: при отправке заявки или формы обратной связи с сайта данные сохраняются в Neon БД (попадают в админку) И одновременно отправляются в того же Telegram-бота (`TELEGRAM_BOT_TOKEN` -> `TELEGRAM_ADMIN_CHAT_ID`) с фиксацией статуса доставки в БД (`telegram_sent`, `telegram_message_id`)
+- [ ] Проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
+
+---
+
+## Шаг 7. Аудит Unslop/Taste, Playwright E2E-тесты, финальная сборка и документация
 - [ ] Провести полный аудит интерфейса по чек-листам `.agents/skills/taste-skill/SKILL.md` и `.agents/skills/unslop/SKILL.md`
-- [ ] Настроить `playwright.config.ts` и написать E2E-тесты `e2e/autoservice.spec.ts` (сайт, запись, KB-ответ, AI-ответ + автосохранение -> повторный ответ из БД, редактирование и удаление сообщений, админ-панель)
+- [ ] Настроить `playwright.config.ts` и написать E2E-тесты `e2e/autoservice.spec.ts` (сайт в сумах и `+998`, запись/обратная связь + статус бота, KB-ответ, AI-ответ + автосохранение -> повторный ответ из БД, редактирование и удаление сообщений, админ-панель, режим `/tg` Mini App)
 - [ ] Запустить полный цикл проверок: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build`, `npx.cmd playwright test`
-- [ ] Написать подробный `README.md` с пошаговыми инструкциями для новичков по созданию БД в Neon и получению ключей Gemini API / Groq API
+- [ ] Написать подробный `README.md` с пошаговыми инструкциями для новичков: Neon CLI, Gemini/Groq API, создание бота и Mini App в `@BotFather`
 - [ ] Обновить `TASKS.md`, `SESSION_MEMORY.md`, выполнить финальный коммит и `git push`

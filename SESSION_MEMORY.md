@@ -3,23 +3,23 @@
 Этот файл хранит ключевой контекст проекта (архитектуру, принятые решения, контракты, результаты проверок и ссылки) для сохранения памяти при длинной работе (порог ~200k токенов / команда `/compact`).
 
 ## Текущий прогресс
-- **Активный этап:** Завершён Шаг 1 из `TASKS.md`. Ожидается переход к Шагу 2.
+- **Активный этап:** Завершены Шаг 1 и Шаг 2 из `TASKS.md`. Ожидается переход к Шагу 3 (БД Neon через Neon CLI + REST API).
 - **Папка проекта:** `d:\Миша\15-00\apex-autoservice`
 - **GitHub репозиторий:** https://github.com/ProTeacherWebs/apex-autoservice (ветка `master`)
 
 ## Среда и важные особенности
-- ОС: Windows, PowerShell 5.1.
-- Для npm/npx обязательно использовать `npm.cmd` и `npx.cmd` (из-за политики выполнения скриптов `npm.ps1`).
-- Node.js: v24.20.0, Next.js: 16.4.6, React: 19.3.0, Tailwind CSS: v4 (`@tailwindcss/turbopack`).
-- В `next.config.ts` включены `cacheComponents: true` и `partialPrefetching: true` (при реализации динамического чтения из БД на Шаге 3 учесть особенности Next.js 16).
+- ОС: Windows, PowerShell 5.1. Для npm/npx использовать `npm.cmd` / `npx.cmd`.
+- Neon CLI установлен глобально (`neon.cmd` v8.8.0), но при проверке `neon.cmd me` токен сессии истёк (`invalid_grant`). Перед Шагом 3 нужно обновить авторизацию: `neon.cmd login --profile DEFAULT` (или передать API-ключ `NEON_API_KEY`).
+- Node.js: v24.20.0, Next.js: 16.4.6, React: 19.3.0, Tailwind CSS: v4.
 
-## Подключённые локальные скиллы
-- `.agents/skills/taste-skill/` (из `Leonxlnx/taste-skill`)
-- `.agents/skills/unslop/` (из `heydamir/unslop`)
+## Локализация и форматы (требования заказчика)
+- Все цены: только в Узбекских сумах (`priceFromUzs: number`, форматер `formatUzs` -> `680 000 сум`).
+- Все номера телефонов: только формат Узбекистана `+998 (XX) XXX-XX-XX` (`formatUzPhoneInput`, `isValidUzPhone`).
+- Порядок шагов в `TASKS.md` перестроен: после визуальной части (Шаг 2) идёт БД Neon через CLI (Шаг 3) -> AI-ассистент (Шаг 4) -> Админка (Шаг 5) -> Telegram Mini App + отправка обратной связи в того же Telegram-бота (Шаг 6) -> Аудит и E2E (Шаг 7).
 
-## Архитектурные решения
-- БД: Neon PostgreSQL (`@neondatabase/serverless`) + локальный JSON fallback (`.local-data/db.json`) при `STORAGE_MODE=local` или отсутствии `DATABASE_URL`.
-- AI: `gemini-3.1-flash-lite` (`@google/genai`) или Groq (`llama-3.3-70b-versatile`) + локальный fallback для E2E без ключей.
-- Иконки: `@phosphor-icons/react` (без Lucide и без эмодзи).
-- Шрифты: `Manrope` + `JetBrains Mono`.
-- Анимации: `motion/react` + `gsap`.
+## Что создано на Шаге 2
+- Изображения: `public/images/hero-bay.png`, `diagnostics.png`, `brakes-suspension.png`, `detailing-bay.png`.
+- Логика/форматеры: `src/lib/format.ts`, `src/lib/types.ts`, `src/lib/seed-data.ts`.
+- Дизайн-система: `src/app/layout.tsx` (`Manrope` + `JetBrains Mono`), `src/app/globals.css`.
+- Секции сайта: `src/components/site/Navbar.tsx`, `HeroSection.tsx`, `MetricsTelemetryStrip.tsx`, `ServicesBento.tsx`, `ProcessTimeline.tsx`, `WorkshopShowcase.tsx`, `ReviewsSection.tsx`, `BookingAndContacts.tsx`, `Footer.tsx`, `HomePageClient.tsx`, подключено в `src/app/page.tsx`.
+- Проверки после Шага 2: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
