@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import type { StatItem } from '@/lib/types';
 
 interface MetricsTelemetryStripProps {
@@ -46,19 +47,19 @@ export function MetricsTelemetryStrip({ stats }: MetricsTelemetryStripProps) {
   return (
     <section
       ref={sectionRef}
-      className="border-y border-white/10 bg-[#14171E] text-[#F3F4F6]"
+      className="bg-[#060709] py-10 text-[#F3F4F6] sm:py-14"
       aria-label="Ключевые показатели сервиса"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-white/10 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.id} className="px-5 py-8 sm:px-8 lg:py-10">
+          <SpotlightCard key={stat.id} className="p-6">
             <div className="font-mono text-3xl font-semibold tracking-tight text-white tabular-nums sm:text-4xl">
               <span data-counter-target={stat.value}>{stat.value}</span>
-              <span className="text-[#E84A27]">{stat.suffix}</span>
+              <span className="text-[#FF4D24]">{stat.suffix}</span>
             </div>
-            <p className="mt-2 text-sm font-medium text-[#E5E7EB]">{stat.label}</p>
+            <p className="mt-2.5 text-sm font-medium text-[#E5E7EB]">{stat.label}</p>
             <p className="mt-1 text-xs text-[#9CA3AF]">{stat.detail}</p>
-          </div>
+          </SpotlightCard>
         ))}
       </div>
     </section>

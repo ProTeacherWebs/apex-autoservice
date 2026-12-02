@@ -17,9 +17,10 @@
 - Все номера телефонов: только формат Узбекистана `+998 (XX) XXX-XX-XX` (`formatUzPhoneInput`, `isValidUzPhone`).
 - Порядок шагов в `TASKS.md` перестроен: после визуальной части (Шаг 2) идёт БД Neon через CLI (Шаг 3) -> AI-ассистент (Шаг 4) -> Админка (Шаг 5) -> Telegram Mini App + отправка обратной связи в того же Telegram-бота (Шаг 6) -> Аудит и E2E (Шаг 7).
 
-## Что создано на Шаге 2
+## Что создано и обновлено на Шаге 2 (+ редизайн 21st.dev)
 - Изображения: `public/images/hero-bay.png`, `diagnostics.png`, `brakes-suspension.png`, `detailing-bay.png`.
 - Логика/форматеры: `src/lib/format.ts`, `src/lib/types.ts`, `src/lib/seed-data.ts`.
-- Дизайн-система: `src/app/layout.tsx` (`Manrope` + `JetBrains Mono`), `src/app/globals.css`.
-- Секции сайта: `src/components/site/Navbar.tsx`, `HeroSection.tsx`, `MetricsTelemetryStrip.tsx`, `ServicesBento.tsx`, `ProcessTimeline.tsx`, `WorkshopShowcase.tsx`, `ReviewsSection.tsx`, `BookingAndContacts.tsx`, `Footer.tsx`, `HomePageClient.tsx`, подключено в `src/app/page.tsx`.
-- Проверки после Шага 2: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
+- UI-примитивы по референсам 21st.dev: `src/components/ui/SpotlightCard.tsx`, `src/components/ui/BlurText.tsx`.
+- Дизайн-система: `src/app/layout.tsx` (`Manrope` + `JetBrains Mono`), `src/app/globals.css` (палитра `#060709` / `#0D1016` / `#FF4D24`, `.bg-tech-grid`, `.marquee-track`).
+- Секции сайта (без слова «Админка» и без ссылки `/admin` на публичной странице): `src/components/site/Navbar.tsx`, `HeroSection.tsx`, `BrandMarquee.tsx`, `MetricsTelemetryStrip.tsx`, `ServicesBento.tsx`, `ProcessTimeline.tsx`, `WorkshopShowcase.tsx`, `ReviewsSection.tsx`, `BookingAndContacts.tsx`, `Footer.tsx`, `HomePageClient.tsx`, `src/app/page.tsx`.
+- Проверки после редизайна: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.

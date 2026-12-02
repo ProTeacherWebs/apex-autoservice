@@ -3,18 +3,18 @@
 @theme inline {
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #0C0E12;
-  --color-graphite: #14171E;
-  --color-steel: #1C2029;
-  --color-vermilion: #E84A27;
-  --color-vermilion-hover: #CF3E1E;
+  --color-obsidian: #060709;
+  --color-graphite: #0D1016;
+  --color-steel: #141923;
+  --color-vermilion: #FF4D24;
+  --color-vermilion-hover: #E03E19;
   --color-alabaster: #F3F4F6;
   --color-ink: #0F1218;
 }
 
 @layer base {
   html {
-    background-color: #0C0E12;
+    background-color: #060709;
     color: #F3F4F6;
   }
 
@@ -23,8 +23,37 @@
   }
 }
 
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
   }
 }

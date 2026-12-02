@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { SiteContent } from '@/lib/types';
 import { Navbar } from './Navbar';
 import { HeroSection } from './HeroSection';
+import { BrandMarquee } from './BrandMarquee';
 import { MetricsTelemetryStrip } from './MetricsTelemetryStrip';
 import { ServicesBento } from './ServicesBento';
 import { ProcessTimeline } from './ProcessTimeline';
@@ -22,10 +23,11 @@ export function HomePageClient({ initialContent }: HomePageClientProps) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0C0E12]">
+    <div className="flex min-h-screen flex-col bg-[#060709]">
       <Navbar brand={initialContent.brand} />
       <main className="flex-1">
         <HeroSection hero={initialContent.hero} brand={initialContent.brand} />
+        <BrandMarquee />
         <MetricsTelemetryStrip stats={initialContent.stats} />
         <ServicesBento
           services={initialContent.services}

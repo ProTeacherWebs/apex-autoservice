@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import type { ProcessStep } from '@/lib/types';
 
 interface ProcessTimelineProps {
@@ -10,82 +10,72 @@ interface ProcessTimelineProps {
 }
 
 export function ProcessTimeline({ steps }: ProcessTimelineProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const prefersReduced = useReducedMotion();
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 75%', 'end 65%'],
+  });
 
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      gsap.from('[data-process-line]', {
-        scaleX: 0,
-        transformOrigin: 'left center',
-        duration: 0.9,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
-        },
-      });
-
-      gsap.from('[data-process-card]', {
-        opacity: 0,
-        y: 18,
-        stagger: 0.1,
-        duration: 0.55,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [steps]);
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   return (
     <section
       id="process"
-      ref={sectionRef}
-      className="bg-[#0C0E12] py-16 text-[#F3F4F6] sm:py-24"
+      className="border-y border-white/[0.07] bg-[#060709] py-16 text-[#F3F4F6] sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="mb-3 font-mono text-xs font-medium tracking-[0.14em] text-[#9CA3AF] uppercase">
-            Прозрачный регламент
-          </p>
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Как проходит обслуживание
-          </h2>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <p className="mb-3 font-mono text-xs font-medium tracking-[0.14em] text-[#FF4D24] uppercase">
+              Прозрачный регламент
+            </p>
+            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Как проходит обслуживание
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#9CA3AF]">
+              Каждый этап фиксируется в системе: от осмотра кузова и фотоотчёта с подъёмника до гарантийного заказ-наряда.
+            </p>
+          </div>
         </div>
 
-        <div className="relative mt-12">
-          <div className="hidden h-px w-full bg-white/10 lg:block" aria-hidden="true">
-            <div data-process-line className="h-full w-full bg-[#E84A27]" />
+        <div ref={containerRef} className="relative pl-7 lg:col-span-8 lg:pl-10">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-2 left-2 top-2 w-px bg-white/[0.1]"
+          >
+            <motion.div
+              className="h-full w-full origin-top bg-[#FF4D24]"
+              style={{ scaleY: prefersReduced ? 1 : scaleY }}
+            />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:pt-8">
+          <div className="space-y-5">
             {steps.map((step) => (
-              <div
-                key={step.id}
-                data-process-card
-                className="rounded-xl border border-white/10 bg-[#14171E] p-6"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-sm font-semibold text-[#E84A27] tabular-nums">
-                    {step.stepNumber}
-                  </span>
-                  <span className="font-mono text-xs text-[#9CA3AF]">{step.duration}</span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#D1D5DB]">
-                  {step.description}
-                </p>
+              <div key={step.id} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[25px] top-7 h-3 w-3 rounded-full border-2 border-[#FF4D24] bg-[#060709] lg:-left-[37px]"
+                />
+                <SpotlightCard className="p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-sm font-semibold text-[#FF4D24] tabular-nums">
+                      Этап {step.stepNumber}
+                    </span>
+                    <span className="rounded-md border border-white/[0.08] bg-[#060709] px-2.5 py-1 font-mono text-xs text-[#9CA3AF]">
+                      {step.duration}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-semibold text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+                    {step.description}
+                  </p>
+                </SpotlightCard>
               </div>
             ))}
           </div>

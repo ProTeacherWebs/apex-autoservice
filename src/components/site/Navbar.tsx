@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
-import { List, X, Wrench } from '@phosphor-icons/react';
+import { List, Phone, Wrench, X } from '@phosphor-icons/react';
 import type { BrandInfo } from '@/lib/types';
 
 interface NavbarProps {
@@ -22,47 +22,43 @@ export function Navbar({ brand }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 h-[68px] border-b border-white/10 bg-[#0C0E12]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className="fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
+      <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-4 rounded-2xl border border-white/[0.1] bg-[#0A0C10]/85 px-4 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-md sm:px-5">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3 text-[#F3F4F6] transition-opacity hover:opacity-90"
+          className="flex shrink-0 items-center gap-3 text-white transition-opacity hover:opacity-90"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#14171E] text-[#E84A27]">
-            <Wrench size={18} weight="regular" aria-hidden="true" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#12161F] text-[#FF4D24]">
+            <Wrench size={16} weight="regular" aria-hidden="true" />
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-tight text-white">
-              {brand.name}
-            </span>
-            <span className="mt-1 font-mono text-[11px] text-[#9CA3AF]">
-              Ташкент
-            </span>
+          <span className="text-sm font-semibold tracking-tight text-white">
+            {brand.name}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Основная навигация">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Основная навигация">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap text-sm font-medium text-[#D1D5DB] transition-colors hover:text-white"
+              className="whitespace-nowrap text-sm font-medium text-[#9CA3AF] transition-colors hover:text-white"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
-          <Link
-            href="/admin"
-            className="whitespace-nowrap text-sm font-medium text-[#9CA3AF] transition-colors hover:text-white"
+        <div className="hidden items-center gap-4 lg:flex">
+          <a
+            href={`tel:${brand.phone.replace(/[^\d+]/g, '')}`}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs text-[#D1D5DB] tabular-nums transition-colors hover:text-white"
           >
-            Админка
-          </Link>
+            <Phone size={14} weight="regular" className="text-[#FF4D24]" aria-hidden="true" />
+            <span>{brand.phone}</span>
+          </a>
           <a
             href="#booking"
-            className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#E84A27] px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#CF3E1E] active:scale-[0.98]"
+            className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#FF4D24] px-4 text-xs font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#E03E19] active:scale-[0.98]"
           >
             Записаться на сервис
           </a>
@@ -71,51 +67,51 @@ export function Navbar({ brand }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#14171E] text-[#F3F4F6] transition-colors hover:border-white/25 lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#12161F] text-white transition-colors hover:border-white/25 lg:hidden"
           aria-label={mobileOpen ? 'Закрыть меню' : 'Открыть меню'}
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={20} weight="regular" /> : <List size={20} weight="regular" />}
+          {mobileOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
         </button>
       </div>
 
       <AnimatePresence>
-        {mobileOpen && (
+        {mobileOpen ? (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="border-b border-white/10 bg-[#0C0E12] px-5 pb-6 pt-4 lg:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/[0.1] bg-[#0A0C10]/95 p-4 shadow-2xl backdrop-blur-md lg:hidden"
           >
-            <nav className="flex flex-col gap-3" aria-label="Мобильное меню">
+            <nav className="flex flex-col gap-1.5" aria-label="Мобильное меню">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-[#E5E7EB] transition-colors hover:bg-[#14171E]"
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#E5E7EB] transition-colors hover:bg-white/[0.06]"
                 >
                   {item.label}
                 </a>
               ))}
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-[#9CA3AF] transition-colors hover:bg-[#14171E] hover:text-white"
+              <a
+                href={`tel:${brand.phone.replace(/[^\d+]/g, '')}`}
+                className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-xs text-[#D1D5DB] tabular-nums"
               >
-                Админка
-              </Link>
+                <Phone size={14} weight="regular" className="text-[#FF4D24]" aria-hidden="true" />
+                <span>{brand.phone}</span>
+              </a>
               <a
                 href="#booking"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex h-11 items-center justify-center rounded-lg bg-[#E84A27] px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-[#CF3E1E] active:scale-[0.98]"
+                className="mt-2 inline-flex h-11 items-center justify-center rounded-lg bg-[#FF4D24] px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-[#E03E19] active:scale-[0.98]"
               >
                 Записаться на сервис
               </a>
             </nav>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
     </header>
   );
