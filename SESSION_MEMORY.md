@@ -5,7 +5,7 @@
 ## Текущий прогресс
 - **Активный этап:** Завершён Шаг 1 из `TASKS.md`. Ожидается переход к Шагу 2.
 - **Папка проекта:** `d:\Миша\15-00\apex-autoservice`
-- **GitHub репозиторий:** *(будет записан сразу после `gh repo create`)*
+- **GitHub репозиторий:** https://github.com/ProTeacherWebs/apex-autoservice (ветка `master`)
 
 ## Среда и важные особенности
 - ОС: Windows, PowerShell 5.1.
