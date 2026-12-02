@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     ".local-data/**",
     "playwright-report/**",
     "test-results/**",
+    "video/**",
   ]),
 ]);
 

@@ -10,9 +10,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Локальные скиллы проекта
 
-В проекте локально подключены два дизайн- и код-скилла:
+В проекте локально подключены четыре скилла:
 1. `.agents/skills/taste-skill/SKILL.md` (`design-taste-frontend` / tasteskill 2.5.1)
 2. `.agents/skills/unslop/SKILL.md` (`unslop` by @heydamir)
+3. `.agents/skills/remotion/SKILL.md` (Remotion video generation best practices)
+4. `.agents/skills/hyperframes/SKILL.md` (HyperFrames HTML/GSAP to video)
 
 Перед созданием или изменением UI-компонентов обязательно применять правила из обоих скиллов:
 - Единая выверенная палитра без AI-градиентов, свечений, эмодзи и декоративного шума.

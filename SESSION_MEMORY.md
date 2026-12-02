@@ -21,6 +21,8 @@
 - Изображения: `public/images/hero-bay.png`, `diagnostics.png`, `brakes-suspension.png`, `detailing-bay.png`.
 - Логика/форматеры: `src/lib/format.ts`, `src/lib/types.ts`, `src/lib/seed-data.ts`.
 - UI-примитивы по референсам 21st.dev: `src/components/ui/SpotlightCard.tsx`, `src/components/ui/BlurText.tsx`.
+- Фоновое видео Hero: сгенерировано через Remotion (`video/src/HeroBackground.tsx`, 360 кадров / 12 с / 30 fps) и оптимизировано через FFmpeg (`video/scripts/optimize-ffmpeg.mjs`, `ffmpeg-static`) в `public/videos/hero-bg.mp4` (1.31 МБ, 1280x720, H.264, `yuv420p`, `+faststart`) + `public/videos/hero-poster.jpg`.
+- Локальные видео-скиллы в `.agents/skills/`: `remotion`, `hyperframes`.
 - Дизайн-система: `src/app/layout.tsx` (`Manrope` + `JetBrains Mono`), `src/app/globals.css` (палитра `#060709` / `#0D1016` / `#FF4D24`, `.bg-tech-grid`, `.marquee-track`).
 - Секции сайта (без слова «Админка» и без ссылки `/admin` на публичной странице): `src/components/site/Navbar.tsx`, `HeroSection.tsx`, `BrandMarquee.tsx`, `MetricsTelemetryStrip.tsx`, `ServicesBento.tsx`, `ProcessTimeline.tsx`, `WorkshopShowcase.tsx`, `ReviewsSection.tsx`, `BookingAndContacts.tsx`, `Footer.tsx`, `HomePageClient.tsx`, `src/app/page.tsx`.
 - Проверки после редизайна: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
