@@ -1,0 +1,11 @@
+# Remotion studio (final video is already in public/videos/hero-bg.mp4)
+video/
+
+# Local storage & test artifacts
+.local-data/
+e2e/
+playwright-report/
+test-results/
+
+# Local agent skills & workspace metadata
+.agents/

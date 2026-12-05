@@ -57,3 +57,15 @@
 - Настроены E2E-тесты: `playwright.config.ts`, `e2e/autoservice.spec.ts` (4 полных сценария: публичный сайт + запись, AI-ассистент с автосохранением и повторной выдачей из БД, админ-панель `/admin` со всеми 4 вкладками и проверкой `401`, Telegram Mini App `/tg`).
 - Написан подробный `README.md` со всеми пошаговыми инструкциями (Neon, Gemini 3.1 Flash Lite, Groq, Telegram `@BotFather`).
 - Финальная верификация: `npx.cmd next typegen`, `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build`, `npx.cmd playwright test` (`4 passed` за 13.1с) — всё пройдено с 0 ошибок.
+
+## Деплой на Vercel (через Vercel CLI)
+- **Аккаунт / команда Vercel:** `proteachersweb-4361` / `teacherswebs-projects`
+- **Проект Vercel:** `apex-autoservice` (связан с GitHub-репозиторием `ProTeacherWebs/apex-autoservice`)
+- **Production URL:** https://apex-autoservice.vercel.app
+  - Публичный сайт: https://apex-autoservice.vercel.app/
+  - Telegram Mini App: https://apex-autoservice.vercel.app/tg
+  - Админ-панель: https://apex-autoservice.vercel.app/admin
+  - API контента (Neon DB): https://apex-autoservice.vercel.app/api/content
+- **Исключения загрузки:** `.vercelignore` (исключает `video/`, `.local-data/`, `e2e/`, `playwright-report/`, `test-results/`, `.agents/`; готовые ассеты `public/images/*` и `public/videos/*` деплоятся).
+- **Переменные окружения:** `DATABASE_URL` загружен в Vercel CLI; остальные переменные окружения пользователь добавляет вручную через Vercel Dashboard (**Settings -> Environment Variables**).
+- **Проверка живых маршрутов после деплоя:** `/`, `/api/content`, `/tg`, `/admin`, `/videos/hero-bg.mp4` вернули HTTP 200.
