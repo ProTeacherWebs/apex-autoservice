@@ -76,10 +76,32 @@ export function BookingAndContacts({
 
     setSubmitting(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 350));
+      const response = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: form.customerName.trim(),
+          phone: form.phone.trim(),
+          carModel: form.carModel.trim(),
+          serviceTitle: activeService,
+          preferredDate: form.preferredDate,
+          comment: form.comment.trim(),
+          source: 'web',
+        }),
+      });
+
+      const payload = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        setSubmitStatus({
+          type: 'error',
+          message: payload.error || 'Не удалось сохранить заявку. Проверьте поля формы.',
+        });
+        return;
+      }
+
       setSubmitStatus({
         type: 'success',
-        message: `Заявка на «${activeService}» оформлена. Мастер свяжется по номеру ${form.phone}.`,
+        message: `Заявка на «${activeService}» сохранена в базе сервиса. Мастер свяжется по номеру ${form.phone}.`,
       });
       setForm({
         customerName: '',
@@ -91,7 +113,7 @@ export function BookingAndContacts({
     } catch {
       setSubmitStatus({
         type: 'error',
-        message: 'Не удалось отправить заявку. Позвоните нам напрямую.',
+        message: 'Сбой соединения при отправке заявки. Позвоните нам напрямую.',
       });
     } finally {
       setSubmitting(false);

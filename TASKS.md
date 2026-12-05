@@ -25,12 +25,12 @@
 ---
 
 ## Шаг 3. База данных Neon PostgreSQL через Neon CLI (`neon.cmd`) и REST API
-- [ ] Авторизоваться/проверить Neon CLI (`neon.cmd`), создать проект/БД и ветку в Neon через CLI, получить `DATABASE_URL` в `.env.local`
-- [ ] Создать SQL-схему (`src/lib/db/schema.sql`), применить её к Neon через CLI/скрипт (`scripts/db-init.ts`) и наполнить начальными данными
-- [ ] Реализовать драйвер Neon (`src/lib/db/neon-store.ts`), локальный JSON-store (`src/lib/db/local-store.ts` для изолированных E2E-тестов) и единый репозиторий (`src/lib/db/repository.ts`)
-- [ ] Реализовать авторизацию админа (`src/lib/auth.ts`), движок поиска по базе знаний (`src/lib/ai/matcher.ts`) и клиент Gemini 3.1 Flash Lite / Groq (`src/lib/ai/provider.ts`)
-- [ ] Реализовать REST API маршруты: `/api/content`, `/api/qa`, `/api/qa/[id]`, `/api/chat`, `/api/chat/messages`, `/api/chat/messages/[id]`, `/api/bookings`, `/api/bookings/[id]`, `/api/admin/auth`
-- [ ] Подключить главную страницу и форму записи к реальной БД, проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
+- [x] Авторизоваться/проверить Neon CLI (`neon.cmd`), создать проект/БД и ветку в Neon через CLI, получить `DATABASE_URL` в `.env.local`
+- [x] Создать SQL-схему (`src/lib/db/schema.sql`), применить её к Neon через CLI/скрипт (`scripts/db-init.ts`) и наполнить начальными данными
+- [x] Реализовать драйвер Neon (`src/lib/db/neon-store.ts`), локальный JSON-store (`src/lib/db/local-store.ts` для изолированных E2E-тестов) и единый репозиторий (`src/lib/db/repository.ts`)
+- [x] Реализовать авторизацию админа (`src/lib/auth.ts`), движок поиска по базе знаний (`src/lib/ai/matcher.ts`) и клиент Gemini 3.1 Flash Lite / Groq (`src/lib/ai/provider.ts`)
+- [x] Реализовать REST API маршруты: `/api/content`, `/api/qa`, `/api/qa/[id]`, `/api/chat`, `/api/chat/messages`, `/api/chat/messages/[id]`, `/api/bookings`, `/api/bookings/[id]`, `/api/admin/auth`
+- [x] Подключить главную страницу и форму записи к реальной БД, проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
 
 ---
 

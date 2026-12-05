@@ -3,9 +3,10 @@
 Этот файл хранит ключевой контекст проекта (архитектуру, принятые решения, контракты, результаты проверок и ссылки) для сохранения памяти при длинной работе (порог ~200k токенов / команда `/compact`).
 
 ## Текущий прогресс
-- **Активный этап:** Завершены Шаг 1 и Шаг 2 из `TASKS.md`. Ожидается переход к Шагу 3 (БД Neon через Neon CLI + REST API).
+- **Активный этап:** Завершены Шаги 1, 2 и 3 из `TASKS.md`. Ожидается переход к Шагу 4 (зафиксированный AI-ассистент снизу справа).
 - **Папка проекта:** `d:\Миша\15-00\apex-autoservice`
 - **GitHub репозиторий:** https://github.com/ProTeacherWebs/apex-autoservice (ветка `master`)
+- **Neon PostgreSQL (создан через Neon CLI):** project ID `polished-truth-59206902`, регион `aws-eu-central-1`, таблицы `site_content` (1), `qa_entries` (8), `chat_messages`, `bookings` проинициализированы через `npm.cmd run db:init`. `.env.local` хранится локально и исключён из git.
 
 ## Среда и важные особенности
 - ОС: Windows, PowerShell 5.1. Для npm/npx использовать `npm.cmd` / `npx.cmd`.
@@ -26,3 +27,10 @@
 - Дизайн-система (`src/app/globals.css`, `src/app/layout.tsx`): OKLCH + Utopia fluid `clamp()`, нативный CSS `animation-timeline: scroll()` прогресс-бар, палитра `#090A0D` / `#EFF1F4` / `#F04A1D`, шрифты `Manrope` + `JetBrains Mono`.
 - Секции сайта (без слова «Админка» и без ссылки `/admin` на публичной странице): `Navbar.tsx` (hide-on-scroll), `HeroSection.tsx` (видео-сцена + 8-постовая телеметрия), `BrandMarquee.tsx`, `ServicesBento.tsx` (светлый индекс услуг в сумах + sticky превью), `MetricsTelemetryStrip.tsx` (GSAP ScrollTrigger счётчики), `ProcessTimeline.tsx` (sticky stacked cards), `WorkshopShowcase.tsx` (светлая расширяемая галерея цеха), `ReviewsSection.tsx` (асимметричный сплит), `BookingAndContacts.tsx` (форма `+998`), `Footer.tsx` (giant wordmark), `HomePageClient.tsx`.
 - Проверки после редизайна: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
+
+## Что создано на Шаге 3 (Neon DB + REST API)
+- Схема и слой БД: `src/lib/db/schema.sql`, `src/lib/db/neon-store.ts`, `src/lib/db/local-store.ts`, `src/lib/db/repository.ts`, `scripts/db-init.ts`.
+- Авторизация и AI: `src/lib/auth.ts`, `src/lib/ai/matcher.ts`, `src/lib/ai/provider.ts`.
+- REST API: `/api/content`, `/api/qa`, `/api/qa/[id]`, `/api/chat`, `/api/chat/messages`, `/api/chat/messages/[id]`, `/api/bookings`, `/api/bookings/[id]`, `/api/admin/auth`.
+- Главная страница (`src/app/page.tsx`, `force-dynamic`) и форма записи (`BookingAndContacts.tsx`) подключены к реальной БД Neon.
+- Проверки после Шага 3: `npm.cmd run db:init`, `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
