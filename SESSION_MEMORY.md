@@ -36,7 +36,7 @@
 - Проверки после Шага 3: `npm.cmd run db:init`, `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
 
 ## Что создано на Шаге 4 (Виджет AI-ассистента)
-- `src/components/assistant/FloatingAssistant.tsx`: фиксированный виджет `bottom-5 right-5`, сессия в `localStorage` (`apex_chat_session_id`), история из `GET /api/chat/messages`, отправка в `POST /api/chat`, бейджи «Из базы сервиса» / «AI-ассистент · сохранено в базу» / «Уточнено мастером». Редактирование/удаление сообщений в клиентском чате убрано — модерация (`PATCH`/`DELETE /api/chat/messages/[id]`) доступна только администратору в `/admin`.
+- `src/components/assistant/FloatingAssistant.tsx`: фиксированный виджет `bottom-5 right-5`, сессия в `localStorage` (`apex_chat_session_id`), история из `GET /api/chat/messages`, отправка в `POST /api/chat`. Технические подписи источника («Из базы сервиса», «AI-ассистент») и кнопки редактирования/удаления скрыты от пользователя — источник хранится в БД (`data-source`) и виден только в `/admin`.
 - Встроен в `src/components/site/HomePageClient.tsx`.
 - Проверки после Шага 4: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
 

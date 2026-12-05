@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ChatTeardropDots,
-  Database,
   PaperPlaneTilt,
   Sparkle,
   X,
@@ -36,22 +35,6 @@ function getOrCreateSessionId(): string {
     window.localStorage.setItem(STORAGE_KEY, existing);
   }
   return existing;
-}
-
-function getSourceMeta(source: ChatMessage['source']): {
-  label: string;
-  isKb: boolean;
-} {
-  switch (source) {
-    case 'kb':
-      return { label: 'Из базы сервиса', isKb: true };
-    case 'ai':
-      return { label: 'AI-ассистент · сохранено в базу', isKb: false };
-    case 'admin_edited':
-      return { label: 'Уточнено мастером', isKb: true };
-    default:
-      return { label: '', isKb: false };
-  }
 }
 
 export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
@@ -195,7 +178,7 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] text-[#9CA3AF]">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                    <span>База знаний + Gemini / Groq</span>
+                    <span>Онлайн · Консультация по сервису</span>
                   </div>
                 </div>
               </div>
@@ -222,7 +205,7 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
               {!historyLoading && messages.length === 0 ? (
                 <div className="space-y-4">
                   <div className="rounded-lg border border-white/10 bg-[#12141A] p-3.5 text-xs leading-relaxed text-[#D1D5DB]">
-                    Спросите о стоимости работ в сумах, гарантии, диагностике или ремонте. Проверенные ответы сразу приходят из базы сервиса, а новые вопросы разбирает AI и сохраняет в систему.
+                    Спросите о стоимости работ в сумах, диагностике, сроках ремонта или гарантии на обслуживание.
                   </div>
 
                   <div className="space-y-2">
@@ -248,7 +231,6 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
               <AnimatePresence initial={false}>
                 {messages.map((msg) => {
                   const isUser = msg.role === 'user';
-                  const meta = getSourceMeta(msg.source);
 
                   return (
                     <motion.div
@@ -260,6 +242,7 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
                       transition={{ duration: MOTION_DUR_FAST, ease: MOTION_EASE_OUT_EXPO }}
                       data-testid="chat-message"
                       data-role={msg.role}
+                      data-source={msg.source}
                       className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                     >
                       <div
@@ -271,40 +254,6 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
                       >
                         <p className="whitespace-pre-wrap break-words">{msg.content}</p>
                       </div>
-
-                      {!isUser && (meta.label || msg.edited) ? (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 px-1">
-                          {meta.label ? (
-                            <span
-                              data-testid="message-source"
-                              className="inline-flex items-center gap-1 font-mono text-[10px] text-[#9CA3AF]"
-                            >
-                              {meta.isKb ? (
-                                <Database
-                                  size={11}
-                                  weight="regular"
-                                  className="text-emerald-400"
-                                  aria-hidden="true"
-                                />
-                              ) : (
-                                <Sparkle
-                                  size={11}
-                                  weight="regular"
-                                  className="text-[#F04A1D]"
-                                  aria-hidden="true"
-                                />
-                              )}
-                              <span>{meta.label}</span>
-                            </span>
-                          ) : null}
-
-                          {msg.edited ? (
-                            <span className="font-mono text-[10px] text-[#6B7280]">
-                              уточнено
-                            </span>
-                          ) : null}
-                        </div>
-                      ) : null}
                     </motion.div>
                   );
                 })}
@@ -315,7 +264,7 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
                   <div className="h-2.5 w-3/4 animate-pulse rounded bg-white/15" />
                   <div className="h-2.5 w-1/2 animate-pulse rounded bg-white/10" />
                   <div className="pt-1 font-mono text-[10px] text-[#9CA3AF]">
-                    Анализирую базу сервиса...
+                    Печатает ответ...
                   </div>
                 </div>
               ) : null}

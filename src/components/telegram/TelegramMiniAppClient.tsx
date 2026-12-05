@@ -7,9 +7,7 @@ import {
   ChatTeardropDots,
   CheckCircle,
   Clock,
-  Database,
   PaperPlaneTilt,
-  Sparkle,
   TelegramLogo,
   Wrench,
 } from '@phosphor-icons/react';
@@ -452,6 +450,7 @@ export function TelegramMiniAppClient({
                 return (
                   <div
                     key={msg.id}
+                    data-source={msg.source}
                     className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                   >
                     <div
@@ -463,25 +462,6 @@ export function TelegramMiniAppClient({
                     >
                       <p className="whitespace-pre-wrap">{msg.content}</p>
                     </div>
-
-                    {!isUser ? (
-                      <div className="mt-1 flex items-center gap-2 px-1 text-[10px] text-[#9CA3AF]">
-                        <span className="inline-flex items-center gap-1 font-mono">
-                          {msg.source === 'kb' || msg.source === 'admin_edited' ? (
-                            <Database size={10} className="text-emerald-400" />
-                          ) : (
-                            <Sparkle size={10} className="text-[#F04A1D]" />
-                          )}
-                          <span>
-                            {msg.source === 'kb'
-                              ? 'Из базы сервиса'
-                              : msg.source === 'admin_edited'
-                              ? 'Уточнено мастером'
-                              : 'AI-ассистент'}
-                          </span>
-                        </span>
-                      </div>
-                    ) : null}
                   </div>
                 );
               })}
