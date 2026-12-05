@@ -4,12 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ChatTeardropDots,
-  Check,
   Database,
   PaperPlaneTilt,
-  PencilSimple,
   Sparkle,
-  Trash,
   X,
 } from '@phosphor-icons/react';
 import { MOTION_DUR_FAST, MOTION_EASE_OUT_EXPO } from '@/lib/motion';
@@ -67,10 +64,6 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
 
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editDraft, setEditDraft] = useState('');
-  const [savingEdit, setSavingEdit] = useState(false);
-
   const listEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -88,7 +81,7 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
           setMessages(data.messages);
         }
       } catch {
-        // Silent fail on initial load; user can still send messages
+        // Silent fail on initial load
       } finally {
         if (active) setHistoryLoading(false);
       }
@@ -152,68 +145,6 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     void sendQuestion(input);
-  };
-
-  const startEdit = (msg: ChatMessage) => {
-    setEditingId(msg.id);
-    setEditDraft(msg.content);
-    setError(null);
-  };
-
-  const cancelEdit = () => {
-    setEditingId(null);
-    setEditDraft('');
-  };
-
-  const saveEdit = async (id: string) => {
-    const trimmed = editDraft.trim();
-    if (!trimmed || savingEdit) return;
-
-    setSavingEdit(true);
-    setError(null);
-    try {
-      const res = await fetch(`/api/chat/messages/${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sessionId, content: trimmed }),
-      });
-      const payload = (await res.json()) as { message?: ChatMessage; error?: string };
-      if (!res.ok || !payload.message) {
-        setError(payload.error || 'Не удалось сохранить изменение');
-        return;
-      }
-
-      setMessages((prev) =>
-        prev.map((m) => (m.id === id ? (payload.message as ChatMessage) : m))
-      );
-      setEditingId(null);
-      setEditDraft('');
-    } catch {
-      setError('Ошибка сети при редактировании сообщения');
-    } finally {
-      setSavingEdit(false);
-    }
-  };
-
-  const deleteMessage = async (id: string) => {
-    setError(null);
-    try {
-      const res = await fetch(
-        `/api/chat/messages/${encodeURIComponent(id)}?sessionId=${encodeURIComponent(sessionId)}`,
-        { method: 'DELETE' }
-      );
-      if (!res.ok) {
-        const payload = (await res.json()) as { error?: string };
-        setError(payload.error || 'Не удалось удалить сообщение');
-        return;
-      }
-      setMessages((prev) => prev.filter((m) => m.id !== id));
-      if (editingId === id) {
-        cancelEdit();
-      }
-    } catch {
-      setError('Ошибка сети при удалении сообщения');
-    }
   };
 
   return (
@@ -317,7 +248,6 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
               <AnimatePresence initial={false}>
                 {messages.map((msg) => {
                   const isUser = msg.role === 'user';
-                  const isEditing = editingId === msg.id;
                   const meta = getSourceMeta(msg.source);
 
                   return (
@@ -339,84 +269,42 @@ export function FloatingAssistant({ brandName }: FloatingAssistantProps) {
                             : 'border border-white/12 bg-[#12141A] text-[#F5F6F8]'
                         }`}
                       >
-                        {isEditing ? (
-                          <div className="space-y-2">
-                            <textarea
-                              data-testid="edit-message-input"
-                              rows={3}
-                              value={editDraft}
-                              onChange={(e) => setEditDraft(e.target.value)}
-                              className="w-full min-w-[220px] rounded-lg border border-white/25 bg-[#090A0D] p-2 text-xs text-white focus:border-[#F04A1D] focus:outline-none"
-                            />
-                            <div className="flex items-center justify-end gap-2">
-                              <button
-                                type="button"
-                                onClick={cancelEdit}
-                                className="rounded px-2.5 py-1 text-xs text-[#D1D5DB] hover:bg-black/20"
-                              >
-                                Отмена
-                              </button>
-                              <button
-                                type="button"
-                                data-testid="save-message-btn"
-                                disabled={savingEdit}
-                                onClick={() => void saveEdit(msg.id)}
-                                className="inline-flex items-center gap-1 rounded bg-[#090A0D] px-2.5 py-1 text-xs font-medium text-white hover:bg-black"
-                              >
-                                <Check size={12} weight="bold" aria-hidden="true" />
-                                <span>Сохранить</span>
-                              </button>
-                            </div>
-                          </div>
-                        ) : (
-                          <p className="whitespace-pre-wrap break-words">{msg.content}</p>
-                        )}
+                        <p className="whitespace-pre-wrap break-words">{msg.content}</p>
                       </div>
 
-                      <div className="mt-1.5 flex flex-wrap items-center gap-2 px-1">
-                        {!isUser && meta.label ? (
-                          <span
-                            data-testid="message-source"
-                            className="inline-flex items-center gap-1 font-mono text-[10px] text-[#9CA3AF]"
-                          >
-                            {meta.isKb ? (
-                              <Database size={11} weight="regular" className="text-emerald-400" aria-hidden="true" />
-                            ) : (
-                              <Sparkle size={11} weight="regular" className="text-[#F04A1D]" aria-hidden="true" />
-                            )}
-                            <span>{meta.label}</span>
-                          </span>
-                        ) : null}
-
-                        {msg.edited ? (
-                          <span className="font-mono text-[10px] text-[#6B7280]">
-                            изменено
-                          </span>
-                        ) : null}
-
-                        {!isEditing ? (
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              data-testid="edit-message-btn"
-                              aria-label="Редактировать сообщение"
-                              onClick={() => startEdit(msg)}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded text-[#9CA3AF] opacity-75 transition-colors hover:bg-white/10 hover:text-white hover:opacity-100"
+                      {!isUser && (meta.label || msg.edited) ? (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2 px-1">
+                          {meta.label ? (
+                            <span
+                              data-testid="message-source"
+                              className="inline-flex items-center gap-1 font-mono text-[10px] text-[#9CA3AF]"
                             >
-                              <PencilSimple size={13} weight="regular" aria-hidden="true" />
-                            </button>
-                            <button
-                              type="button"
-                              data-testid="delete-message-btn"
-                              aria-label="Удалить сообщение"
-                              onClick={() => void deleteMessage(msg.id)}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded text-[#9CA3AF] opacity-75 transition-colors hover:bg-red-500/20 hover:text-red-300 hover:opacity-100"
-                            >
-                              <Trash size={13} weight="regular" aria-hidden="true" />
-                            </button>
-                          </div>
-                        ) : null}
-                      </div>
+                              {meta.isKb ? (
+                                <Database
+                                  size={11}
+                                  weight="regular"
+                                  className="text-emerald-400"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <Sparkle
+                                  size={11}
+                                  weight="regular"
+                                  className="text-[#F04A1D]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span>{meta.label}</span>
+                            </span>
+                          ) : null}
+
+                          {msg.edited ? (
+                            <span className="font-mono text-[10px] text-[#6B7280]">
+                              уточнено
+                            </span>
+                          ) : null}
+                        </div>
+                      ) : null}
                     </motion.div>
                   );
                 })}

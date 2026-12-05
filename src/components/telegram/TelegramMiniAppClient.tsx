@@ -5,15 +5,12 @@ import {
   ArrowRight,
   CalendarCheck,
   ChatTeardropDots,
-  Check,
   CheckCircle,
   Clock,
   Database,
   PaperPlaneTilt,
-  PencilSimple,
   Sparkle,
   TelegramLogo,
-  Trash,
   Wrench,
 } from '@phosphor-icons/react';
 import { formatUzPhoneInput, formatUzs, isValidUzPhone } from '@/lib/format';
@@ -76,8 +73,6 @@ export function TelegramMiniAppClient({
   const [chatInput, setChatInput] = useState('');
   const [chatSending, setChatSending] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editDraft, setEditDraft] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -222,41 +217,6 @@ export function TelegramMiniAppClient({
       setChatInput(q);
     } finally {
       setChatSending(false);
-    }
-  };
-
-  const saveEdit = async (id: string) => {
-    const trimmed = editDraft.trim();
-    if (!trimmed) return;
-    try {
-      const res = await fetch(`/api/chat/messages/${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sessionId, content: trimmed }),
-      });
-      const payload = (await res.json()) as { message?: ChatMessage };
-      if (res.ok && payload.message) {
-        setMessages((prev) =>
-          prev.map((m) => (m.id === id ? (payload.message as ChatMessage) : m))
-        );
-        setEditingId(null);
-      }
-    } catch {
-      setChatError('Не удалось сохранить правку');
-    }
-  };
-
-  const deleteMessage = async (id: string) => {
-    try {
-      const res = await fetch(
-        `/api/chat/messages/${encodeURIComponent(id)}?sessionId=${encodeURIComponent(sessionId)}`,
-        { method: 'DELETE' }
-      );
-      if (res.ok) {
-        setMessages((prev) => prev.filter((m) => m.id !== id));
-      }
-    } catch {
-      setChatError('Не удалось удалить сообщение');
     }
   };
 
@@ -489,7 +449,6 @@ export function TelegramMiniAppClient({
 
               {messages.map((msg) => {
                 const isUser = msg.role === 'user';
-                const isEditing = editingId === msg.id;
                 return (
                   <div
                     key={msg.id}
@@ -502,39 +461,11 @@ export function TelegramMiniAppClient({
                           : 'border border-white/10 bg-[#090A0D] text-[#F5F6F8]'
                       }`}
                     >
-                      {isEditing ? (
-                        <div className="space-y-2">
-                          <textarea
-                            rows={2}
-                            value={editDraft}
-                            onChange={(e) => setEditDraft(e.target.value)}
-                            className="w-full min-w-[200px] rounded bg-[#12141A] p-2 text-xs text-white"
-                          />
-                          <div className="flex justify-end gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setEditingId(null)}
-                              className="text-[11px] text-[#D1D5DB]"
-                            >
-                              Отмена
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => void saveEdit(msg.id)}
-                              className="inline-flex items-center gap-1 rounded bg-[#12141A] px-2 py-1 text-[11px]"
-                            >
-                              <Check size={11} />
-                              <span>Сохранить</span>
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <p className="whitespace-pre-wrap">{msg.content}</p>
-                      )}
+                      <p className="whitespace-pre-wrap">{msg.content}</p>
                     </div>
 
-                    <div className="mt-1 flex items-center gap-2 px-1 text-[10px] text-[#9CA3AF]">
-                      {!isUser ? (
+                    {!isUser ? (
+                      <div className="mt-1 flex items-center gap-2 px-1 text-[10px] text-[#9CA3AF]">
                         <span className="inline-flex items-center gap-1 font-mono">
                           {msg.source === 'kb' || msg.source === 'admin_edited' ? (
                             <Database size={10} className="text-emerald-400" />
@@ -549,32 +480,8 @@ export function TelegramMiniAppClient({
                               : 'AI-ассистент'}
                           </span>
                         </span>
-                      ) : null}
-
-                      {!isEditing ? (
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            aria-label="Редактировать"
-                            onClick={() => {
-                              setEditingId(msg.id);
-                              setEditDraft(msg.content);
-                            }}
-                            className="p-1 hover:text-white"
-                          >
-                            <PencilSimple size={11} />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="Удалить"
-                            onClick={() => void deleteMessage(msg.id)}
-                            className="p-1 hover:text-red-300"
-                          >
-                            <Trash size={11} />
-                          </button>
-                        </div>
-                      ) : null}
-                    </div>
+                      </div>
+                    ) : null}
                   </div>
                 );
               })}

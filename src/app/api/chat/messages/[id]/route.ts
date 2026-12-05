@@ -5,7 +5,6 @@ import { repository } from '@/lib/db/repository';
 
 const PatchMessageSchema = z.object({
   content: z.string().trim().min(1, 'Текст сообщения не может быть пустым').max(2000),
-  sessionId: z.string().trim().optional(),
 });
 
 export async function PATCH(
@@ -13,6 +12,14 @@ export async function PATCH(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const isAdmin = await isAdminAuthenticated();
+    if (!isAdmin) {
+      return NextResponse.json(
+        { error: 'Редактирование сообщений доступно только администратору' },
+        { status: 401 }
+      );
+    }
+
     const { id } = await context.params;
     const body = await request.json();
     const parsed = PatchMessageSchema.safeParse(body);
@@ -23,19 +30,11 @@ export async function PATCH(
       );
     }
 
-    const existing = await repository.getChatMessageById(id);
-    if (!existing) {
+    const updated = await repository.updateChatMessage(id, parsed.data.content, true);
+    if (!updated) {
       return NextResponse.json({ error: 'Сообщение не найдено' }, { status: 404 });
     }
 
-    const isAdmin = await isAdminAuthenticated();
-    const isOwner = Boolean(parsed.data.sessionId && parsed.data.sessionId === existing.sessionId);
-
-    if (!isAdmin && !isOwner) {
-      return NextResponse.json({ error: 'Доступ запрещён' }, { status: 403 });
-    }
-
-    const updated = await repository.updateChatMessage(id, parsed.data.content, isAdmin);
     return NextResponse.json({ message: updated });
   } catch (error) {
     console.error('PATCH /api/chat/messages/[id] error:', error);
@@ -47,27 +46,24 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  request: Request,
+  _request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await context.params;
-    const { searchParams } = new URL(request.url);
-    const sessionId = searchParams.get('sessionId');
+    const isAdmin = await isAdminAuthenticated();
+    if (!isAdmin) {
+      return NextResponse.json(
+        { error: 'Удаление сообщений доступно только администратору' },
+        { status: 401 }
+      );
+    }
 
-    const existing = await repository.getChatMessageById(id);
-    if (!existing) {
+    const { id } = await context.params;
+    const deleted = await repository.deleteChatMessage(id);
+    if (!deleted) {
       return NextResponse.json({ error: 'Сообщение не найдено' }, { status: 404 });
     }
 
-    const isAdmin = await isAdminAuthenticated();
-    const isOwner = Boolean(sessionId && sessionId === existing.sessionId);
-
-    if (!isAdmin && !isOwner) {
-      return NextResponse.json({ error: 'Доступ запрещён' }, { status: 403 });
-    }
-
-    await repository.deleteChatMessage(id);
     return NextResponse.json({ deleted: true });
   } catch (error) {
     console.error('DELETE /api/chat/messages/[id] error:', error);
