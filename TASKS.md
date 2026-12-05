@@ -35,11 +35,11 @@
 ---
 
 ## Шаг 4. Зафиксированный AI-ассистент снизу справа
-- [ ] Реализовать `src/components/assistant/FloatingAssistant.tsx` (`bottom-5 right-5`, анимации `motion/react`)
-- [ ] Подключить хранение `sessionId` в `localStorage` и загрузку истории диалога из БД
-- [ ] Реализовать логику KB-First + AI Fallback (`gemini-3.1-flash-lite` / `groq`) с автоматическим сохранением новых вопросов и ответов в БД и бейджами источника («Из базы сервиса» / «AI-ассистент • сохранено в базу»)
-- [ ] Реализовать inline-редактирование и удаление любого сообщения прямо в окне чата с сохранением в БД
-- [ ] Встроить `FloatingAssistant` в `HomePageClient.tsx`, проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
+- [x] Реализовать `src/components/assistant/FloatingAssistant.tsx` (`bottom-5 right-5`, анимации `motion/react`)
+- [x] Подключить хранение `sessionId` в `localStorage` и загрузку истории диалога из БД
+- [x] Реализовать логику KB-First + AI Fallback (`gemini-3.1-flash-lite` / `groq`) с автоматическим сохранением новых вопросов и ответов в БД и бейджами источника («Из базы сервиса» / «AI-ассистент • сохранено в базу»)
+- [x] Реализовать inline-редактирование и удаление любого сообщения прямо в окне чата с сохранением в БД
+- [x] Встроить `FloatingAssistant` в `HomePageClient.tsx`, проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
 
 ---
 

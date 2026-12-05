@@ -12,6 +12,7 @@ import { WorkshopShowcase } from './WorkshopShowcase';
 import { ReviewsSection } from './ReviewsSection';
 import { BookingAndContacts } from './BookingAndContacts';
 import { Footer } from './Footer';
+import { FloatingAssistant } from '@/components/assistant/FloatingAssistant';
 
 interface HomePageClientProps {
   initialContent: SiteContent;
@@ -44,6 +45,7 @@ export function HomePageClient({ initialContent }: HomePageClientProps) {
         />
       </main>
       <Footer brand={initialContent.brand} />
+      <FloatingAssistant brandName={initialContent.brand.name} />
     </div>
   );
 }

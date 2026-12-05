@@ -3,7 +3,7 @@
 Этот файл хранит ключевой контекст проекта (архитектуру, принятые решения, контракты, результаты проверок и ссылки) для сохранения памяти при длинной работе (порог ~200k токенов / команда `/compact`).
 
 ## Текущий прогресс
-- **Активный этап:** Завершены Шаги 1, 2 и 3 из `TASKS.md`. Ожидается переход к Шагу 4 (зафиксированный AI-ассистент снизу справа).
+- **Активный этап:** Завершены Шаги 1–4 из `TASKS.md`. Ожидается переход к Шагу 5 (админ-панель `/admin`).
 - **Папка проекта:** `d:\Миша\15-00\apex-autoservice`
 - **GitHub репозиторий:** https://github.com/ProTeacherWebs/apex-autoservice (ветка `master`)
 - **Neon PostgreSQL (через Neon CLI):** аккаунт `proteachersweb` (`proteachersweb@gmail.com`), организация `justFront` (`org-odd-sky-64642269`), проект `autoservice15` (`dry-breeze-61230149`, `aws-eu-central-1`, PostgreSQL 18). Таблицы проинициализированы через `npm.cmd run db:init`; строка подключения в `.env.local` (в `.gitignore`).
@@ -34,3 +34,8 @@
 - REST API: `/api/content`, `/api/qa`, `/api/qa/[id]`, `/api/chat`, `/api/chat/messages`, `/api/chat/messages/[id]`, `/api/bookings`, `/api/bookings/[id]`, `/api/admin/auth`.
 - Главная страница (`src/app/page.tsx`, `force-dynamic`) и форма записи (`BookingAndContacts.tsx`) подключены к реальной БД Neon.
 - Проверки после Шага 3: `npm.cmd run db:init`, `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
+
+## Что создано на Шаге 4 (Виджет AI-ассистента)
+- `src/components/assistant/FloatingAssistant.tsx`: фиксированный виджет `bottom-5 right-5`, сессия в `localStorage` (`apex_chat_session_id`), история из `GET /api/chat/messages`, отправка в `POST /api/chat`, бейджи «Из базы сервиса» / «AI-ассистент · сохранено в базу» / «Уточнено мастером», inline-редактирование (`PATCH`) и удаление (`DELETE`) любых сообщений.
+- Встроен в `src/components/site/HomePageClient.tsx`.
+- Проверки после Шага 4: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
