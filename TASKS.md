@@ -55,10 +55,10 @@
 ---
 
 ## Шаг 6. Подготовка к Telegram Mini App и отправка обратной связи в Telegram-бота
-- [ ] Добавить подключение `telegram-web-app.js` и клиентский провайдер/хук (`src/components/telegram/TelegramProvider.tsx`) с определением запуска внутри Telegram Mini App, настройкой темы/viewport/safe-area и автозаполнением имени/username клиента
-- [ ] Создать выделенный компактный маршрут/режим `/tg` (или адаптацию интерфейса под Telegram Mini App) и API проверки подписи `initData` (`POST /api/telegram/auth`) через `TELEGRAM_BOT_TOKEN`
-- [ ] Реализовать серверный модуль `src/lib/telegram/bot.ts`: при отправке заявки или формы обратной связи с сайта данные сохраняются в Neon БД (попадают в админку) И одновременно отправляются в того же Telegram-бота (`TELEGRAM_BOT_TOKEN` -> `TELEGRAM_ADMIN_CHAT_ID`) с фиксацией статуса доставки в БД (`telegram_sent`, `telegram_message_id`)
-- [ ] Проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
+- [x] Добавить подключение `telegram-web-app.js` и клиентский провайдер/хук (`src/components/telegram/TelegramProvider.tsx`) с определением запуска внутри Telegram Mini App, настройкой темы/viewport/safe-area и автозаполнением имени/username клиента
+- [x] Создать выделенный компактный маршрут/режим `/tg` (или адаптацию интерфейса под Telegram Mini App) и API проверки подписи `initData` (`POST /api/telegram/auth`) через `TELEGRAM_BOT_TOKEN`
+- [x] Реализовать серверный модуль `src/lib/telegram/bot.ts`: при отправке заявки или формы обратной связи с сайта данные сохраняются в Neon БД (попадают в админку) И одновременно отправляются в того же Telegram-бота (`TELEGRAM_BOT_TOKEN` -> `TELEGRAM_ADMIN_CHAT_ID`) с фиксацией статуса доставки в БД (`telegram_sent`, `telegram_message_id`)
+- [x] Проверить `lint`, `tsc --noEmit`, `build`, сделать коммит и `git push`
 
 ---
 

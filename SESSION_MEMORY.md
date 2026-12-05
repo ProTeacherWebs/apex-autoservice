@@ -3,7 +3,7 @@
 Этот файл хранит ключевой контекст проекта (архитектуру, принятые решения, контракты, результаты проверок и ссылки) для сохранения памяти при длинной работе (порог ~200k токенов / команда `/compact`).
 
 ## Текущий прогресс
-- **Активный этап:** Завершены Шаги 1–5 из `TASKS.md`. Ожидается переход к Шагу 6 (Telegram Mini App и отправка обратной связи в Telegram-бота).
+- **Активный этап:** Завершены Шаги 1–6 из `TASKS.md`. Остался финальный Шаг 7 (Аудит, Playwright E2E, README, финальная проверка).
 - **Папка проекта:** `d:\Миша\15-00\apex-autoservice`
 - **GitHub репозиторий:** https://github.com/ProTeacherWebs/apex-autoservice (ветка `master`)
 - **Neon PostgreSQL (через Neon CLI):** аккаунт `proteachersweb` (`proteachersweb@gmail.com`), организация `justFront` (`org-odd-sky-64642269`), проект `autoservice15` (`dry-breeze-61230149`, `aws-eu-central-1`, PostgreSQL 18). Таблицы проинициализированы через `npm.cmd run db:init`; строка подключения в `.env.local` (в `.gitignore`).
@@ -44,3 +44,10 @@
 - `src/app/admin/page.tsx`, `src/components/admin/AdminPageClient.tsx`, `AdminLoginForm.tsx`, `AdminDashboard.tsx`.
 - Вкладки: `ContentEditorTab.tsx` (цены UZS, контакты `+998`, бренд, Hero, метрики, услуги, отзывы), `QaManagerTab.tsx` (поиск, фильтр, добавление, правка AI/админ ответов, удаление), `ChatMessagesTab.tsx` (модерация всех чатов), `BookingsTab.tsx` (статусы заявок и статус отправки в Telegram).
 - Проверки после Шага 5: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
+
+## Что создано на Шаге 6 (Telegram Mini App + Telegram Bot)
+- `src/lib/telegram/webapp-types.ts`, `src/lib/telegram/bot.ts` (HMAC-SHA256 проверка `initData`, `sendBookingToTelegram`, `sendBotStartMenu`).
+- `src/app/api/telegram/auth/route.ts`, `src/app/api/telegram/webhook/route.ts`.
+- `POST /api/bookings` обновлён: сохраняет заявку в Neon DB (видна в `/admin`) и отправляет в того же Telegram-бота (`TELEGRAM_BOT_TOKEN` -> `TELEGRAM_ADMIN_CHAT_ID`).
+- Интерфейс Mini App: `src/components/telegram/TelegramProvider.tsx`, `src/components/telegram/TelegramMiniAppClient.tsx`, `src/app/tg/layout.tsx`, `src/app/tg/page.tsx`.
+- Проверки после Шага 6: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.

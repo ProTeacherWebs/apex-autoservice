@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/auth';
 import { repository } from '@/lib/db/repository';
+import { sendBookingToTelegram } from '@/lib/telegram/bot';
 import { CreateBookingSchema } from '@/lib/types';
 
 export async function GET() {
@@ -32,12 +33,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // Telegram Bot отправка будет подключена на Шаге 6 (Telegram Mini App & Bot)
-    const booking = await repository.createBooking(parsed.data, {
-      sent: false,
-      messageId: null,
-      error: null,
-    });
+    const telegramMeta = await sendBookingToTelegram(parsed.data);
+    const booking = await repository.createBooking(parsed.data, telegramMeta);
 
     return NextResponse.json({ booking }, { status: 201 });
   } catch (error) {

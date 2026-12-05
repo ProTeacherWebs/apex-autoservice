@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
+  ArrowUpRight,
   CheckCircle,
   Clock,
   EnvelopeSimple,
@@ -351,6 +353,13 @@ export function BookingAndContacts({
             <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">
               Заявка с формы мгновенно поступает дежурному мастеру и в наш Telegram-бот — статус визита можно отслеживать прямо в мессенджере.
             </p>
+            <Link
+              href="/tg"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#F04A1D] transition-opacity hover:opacity-85"
+            >
+              <span>Открыть версию Telegram Mini App</span>
+              <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+            </Link>
           </div>
         </aside>
       </div>
