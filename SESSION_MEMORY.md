@@ -3,7 +3,7 @@
 Этот файл хранит ключевой контекст проекта (архитектуру, принятые решения, контракты, результаты проверок и ссылки) для сохранения памяти при длинной работе (порог ~200k токенов / команда `/compact`).
 
 ## Текущий прогресс
-- **Активный этап:** Завершены Шаги 1–4 из `TASKS.md`. Ожидается переход к Шагу 5 (админ-панель `/admin`).
+- **Активный этап:** Завершены Шаги 1–5 из `TASKS.md`. Ожидается переход к Шагу 6 (Telegram Mini App и отправка обратной связи в Telegram-бота).
 - **Папка проекта:** `d:\Миша\15-00\apex-autoservice`
 - **GitHub репозиторий:** https://github.com/ProTeacherWebs/apex-autoservice (ветка `master`)
 - **Neon PostgreSQL (через Neon CLI):** аккаунт `proteachersweb` (`proteachersweb@gmail.com`), организация `justFront` (`org-odd-sky-64642269`), проект `autoservice15` (`dry-breeze-61230149`, `aws-eu-central-1`, PostgreSQL 18). Таблицы проинициализированы через `npm.cmd run db:init`; строка подключения в `.env.local` (в `.gitignore`).
@@ -39,3 +39,8 @@
 - `src/components/assistant/FloatingAssistant.tsx`: фиксированный виджет `bottom-5 right-5`, сессия в `localStorage` (`apex_chat_session_id`), история из `GET /api/chat/messages`, отправка в `POST /api/chat`, бейджи «Из базы сервиса» / «AI-ассистент · сохранено в базу» / «Уточнено мастером», inline-редактирование (`PATCH`) и удаление (`DELETE`) любых сообщений.
 - Встроен в `src/components/site/HomePageClient.tsx`.
 - Проверки после Шага 4: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
+
+## Что создано на Шаге 5 (Админ-панель `/admin`)
+- `src/app/admin/page.tsx`, `src/components/admin/AdminPageClient.tsx`, `AdminLoginForm.tsx`, `AdminDashboard.tsx`.
+- Вкладки: `ContentEditorTab.tsx` (цены UZS, контакты `+998`, бренд, Hero, метрики, услуги, отзывы), `QaManagerTab.tsx` (поиск, фильтр, добавление, правка AI/админ ответов, удаление), `ChatMessagesTab.tsx` (модерация всех чатов), `BookingsTab.tsx` (статусы заявок и статус отправки в Telegram).
+- Проверки после Шага 5: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
