@@ -63,8 +63,8 @@
 ---
 
 ## Шаг 7. Аудит Unslop/Taste, Playwright E2E-тесты, финальная сборка и документация
-- [ ] Провести полный аудит интерфейса по чек-листам `.agents/skills/taste-skill/SKILL.md` и `.agents/skills/unslop/SKILL.md`
-- [ ] Настроить `playwright.config.ts` и написать E2E-тесты `e2e/autoservice.spec.ts` (сайт в сумах и `+998`, запись/обратная связь + статус бота, KB-ответ, AI-ответ + автосохранение -> повторный ответ из БД, отсутствие кнопок edit/delete в ассистенте, модерация сообщений и управление в админ-панели, режим `/tg` Mini App)
-- [ ] Запустить полный цикл проверок: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build`, `npx.cmd playwright test`
-- [ ] Написать подробный `README.md` с пошаговыми инструкциями для новичков: Neon CLI, Gemini/Groq API, создание бота и Mini App в `@BotFather`
-- [ ] Обновить `TASKS.md`, `SESSION_MEMORY.md`, выполнить финальный коммит и `git push`
+- [x] Провести полный аудит интерфейса по чек-листам `.agents/skills/taste-skill/SKILL.md` и `.agents/skills/unslop/SKILL.md`
+- [x] Настроить `playwright.config.ts` и написать E2E-тесты `e2e/autoservice.spec.ts` (сайт в сумах и `+998`, запись/обратная связь + статус бота, KB-ответ, AI-ответ + автосохранение -> повторный ответ из БД, отсутствие кнопок edit/delete в ассистенте, модерация сообщений и управление в админ-панели, режим `/tg` Mini App)
+- [x] Запустить полный цикл проверок: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build`, `npx.cmd playwright test`
+- [x] Написать подробный `README.md` с пошаговыми инструкциями для новичков: Neon CLI, Gemini/Groq API, создание бота и Mini App в `@BotFather`
+- [x] Обновить `TASKS.md`, `SESSION_MEMORY.md`, выполнить финальный коммит и `git push`

@@ -3,7 +3,7 @@
 Этот файл хранит ключевой контекст проекта (архитектуру, принятые решения, контракты, результаты проверок и ссылки) для сохранения памяти при длинной работе (порог ~200k токенов / команда `/compact`).
 
 ## Текущий прогресс
-- **Активный этап:** Завершены Шаги 1–6 из `TASKS.md`. Остался финальный Шаг 7 (Аудит, Playwright E2E, README, финальная проверка).
+- **Активный этап:** Проект полностью завершён (все 7 шагов из `TASKS.md` выполнены и проверены).
 - **Папка проекта:** `d:\Миша\15-00\apex-autoservice`
 - **GitHub репозиторий:** https://github.com/ProTeacherWebs/apex-autoservice (ветка `master`)
 - **Neon PostgreSQL (через Neon CLI):** аккаунт `proteachersweb` (`proteachersweb@gmail.com`), организация `justFront` (`org-odd-sky-64642269`), проект `autoservice15` (`dry-breeze-61230149`, `aws-eu-central-1`, PostgreSQL 18). Таблицы проинициализированы через `npm.cmd run db:init`; строка подключения в `.env.local` (в `.gitignore`).
@@ -51,3 +51,9 @@
 - `POST /api/bookings` обновлён: сохраняет заявку в Neon DB (видна в `/admin`) и отправляет в того же Telegram-бота (`TELEGRAM_BOT_TOKEN` -> `TELEGRAM_ADMIN_CHAT_ID`).
 - Интерфейс Mini App: `src/components/telegram/TelegramProvider.tsx`, `src/components/telegram/TelegramMiniAppClient.tsx`, `src/app/tg/layout.tsx`, `src/app/tg/page.tsx`.
 - Проверки после Шага 6: `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build` — все прошли без ошибок.
+
+## Что создано и проверено на Шаге 7 (Финал)
+- Улучшен матчер `src/lib/ai/matcher.ts` (взвешенная оценка ключевых фраз без размытия длинным списком синонимов).
+- Настроены E2E-тесты: `playwright.config.ts`, `e2e/autoservice.spec.ts` (4 полных сценария: публичный сайт + запись, AI-ассистент с автосохранением и повторной выдачей из БД, админ-панель `/admin` со всеми 4 вкладками и проверкой `401`, Telegram Mini App `/tg`).
+- Написан подробный `README.md` со всеми пошаговыми инструкциями (Neon, Gemini 3.1 Flash Lite, Groq, Telegram `@BotFather`).
+- Финальная верификация: `npx.cmd next typegen`, `npm.cmd run lint`, `npx.cmd tsc --noEmit`, `npm.cmd run build`, `npx.cmd playwright test` (`4 passed` за 13.1с) — всё пройдено с 0 ошибок.

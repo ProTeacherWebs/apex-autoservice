@@ -127,31 +127,48 @@ export function findBestQaMatch(
   if (queryTokens.length === 0) return null;
 
   const queryStems = Array.from(new Set(queryTokens.map(stemToken)));
+  const queryStemSet = new Set(queryStems);
 
   let best: { entry: QaEntry; score: number } | null = null;
 
   for (const entry of entries) {
-    const entryTokenSet = new Set<string>([
-      ...extractDomainTokens(entry.question),
-      ...entry.keywords.flatMap((kw) => extractDomainTokens(kw)),
-    ]);
+    const questionStems = Array.from(
+      new Set(extractDomainTokens(entry.question).map(stemToken))
+    );
+    const questionStemSet = new Set(questionStems);
 
-    if (entryTokenSet.size === 0) continue;
-
-    const entryStems = new Set(Array.from(entryTokenSet).map(stemToken));
-
-    let matchedQueryStems = 0;
+    let matchedQuestionStems = 0;
     for (const qStem of queryStems) {
-      if (entryStems.has(qStem)) {
-        matchedQueryStems += 1;
+      if (questionStemSet.has(qStem)) {
+        matchedQuestionStems += 1;
       }
     }
 
-    if (matchedQueryStems === 0) continue;
+    let questionScore = 0;
+    if (matchedQuestionStems > 0 && questionStems.length > 0) {
+      const recall = matchedQuestionStems / queryStems.length;
+      const dice =
+        (2 * matchedQuestionStems) / (queryStems.length + questionStems.length);
+      questionScore = recall * 0.65 + dice * 0.35;
+    }
 
-    const queryRecall = matchedQueryStems / queryStems.length;
-    const dice = (2 * matchedQueryStems) / (queryStems.length + entryStems.size);
-    const score = queryRecall * 0.65 + dice * 0.35;
+    let bestKeywordScore = 0;
+    for (const kw of entry.keywords) {
+      const kwStems = Array.from(new Set(extractDomainTokens(kw).map(stemToken)));
+      if (kwStems.length === 0) continue;
+      const allMatched = kwStems.every((s) => queryStemSet.has(s));
+      if (!allMatched) continue;
+
+      const coverage = kwStems.length / queryStems.length;
+      if (coverage >= 0.45) {
+        const kwScore = 0.5 + 0.5 * coverage;
+        if (kwScore > bestKeywordScore) {
+          bestKeywordScore = kwScore;
+        }
+      }
+    }
+
+    const score = Math.max(questionScore, bestKeywordScore);
 
     if (score >= 0.55 && (!best || score > best.score)) {
       best = { entry, score };
